@@ -1,33 +1,24 @@
 {
   "packId": "toast-of-new-york",
   "mode": "nb3_live",
-  "displayName": "The Toast of New York (1937)",
-  "width": 1152,
-  "height": 864,
+  "displayName": "The Toast of New York (1937) - Opera Box (Set-Peek)",
+  "width": 900,
+  "height": 674,
   "aspectRatio": "4:3",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
   "source": {
-    "file": "fallback.jpg",
-    "path": "/mnt/shared/Documents/Antigravity/workspace/nb3-parallax-poc/assets/source/fallback.jpg",
     "title": "File:Toast of New York Cary Grant Thelma Leeds.jpg",
-    "film": "Classic Hollywood Publicity Still",
-    "year": "1930s-1940s",
-    "cast": "Cary Grant",
-    "description": "Photo from the 1937 film The Toast of New York . Thelma Leeds and Cary Grant are at left. Note this is a larger, better quality photo in greyscale than the image in the trade magazine. The RKO multi-page ad covering pages 41-45 has no copyright marks on any of",
+    "film": "The Toast of New York",
+    "year": "1937",
+    "cast": "Cary Grant, Thelma Leeds, Edward Arnold, Jack Oakie",
     "license": "Public domain",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toast_of_New_York_Cary_Grant_Thelma_Leeds.jpg",
-    "width": 1600,
-    "height": 1223,
-    "mimeType": "image/jpeg",
-    "sizeBytes": 858042,
-    "aspectRatio": "4:3",
-    "score": 68.0
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toast_of_New_York_Cary_Grant_Thelma_Leeds.jpg"
   },
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1152x864",
   "titleSandwich": {
-    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 4:3",
+    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 4:3 + OVERSCAN",
     "title": "TOAST OF NEW YORK",
     "subtitle": "CARY GRANT & THELMA LEEDS",
     "year": "1937",
@@ -37,7 +28,7 @@
     {
       "index": 0,
       "file": "layer_00.jpg",
-      "label": "Theater Box Curtains & Sconce Plate",
+      "label": "Opera Box Curtains & Sconce Plate",
       "background": "opaque",
       "vector": {
         "vx": -86,
@@ -50,7 +41,7 @@
       "zDepth": -175,
       "clipToFrame": true,
       "popOut": false,
-      "popScale": -0.03,
+      "popScale": 0.0,
       "popShift": {
         "x": 0,
         "y": 0
@@ -123,6 +114,8 @@
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1152x864",
   "baseUrl": "./assets/toast-of-new-york",
   "thumbUrl": "./assets/toast-of-new-york/thumb.jpg"
 }

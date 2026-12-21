@@ -1,24 +1,24 @@
 {
   "packId": "swing-time",
   "mode": "nb3_live",
-  "displayName": "Swing Time (1936) - Ginger & Fred",
-  "width": 864,
-  "height": 1152,
+  "displayName": "Swing Time (1936) - Ginger & Fred (Set-Peek)",
+  "width": 674,
+  "height": 900,
   "aspectRatio": "3:4",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
   "source": {
-    "title": "ginger_rogers.jpg",
-    "film": "Ginger Rogers",
-    "year": "Classic Era",
-    "cast": "Archival still",
-    "license": "User-supplied",
-    "pageUrl": null
+    "title": "File:Fred Astaire and Ginger Rogers in Swing Time.jpg",
+    "film": "Swing Time",
+    "year": "1936",
+    "cast": "Ginger Rogers, Fred Astaire (Dir. George Stevens)",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Fred_Astaire_and_Ginger_Rogers_in_Swing_Time.jpg"
   },
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "864x1152",
   "titleSandwich": {
-    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 3:4",
+    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 3:4 + OVERSCAN",
     "title": "SWING TIME",
     "subtitle": "GINGER ROGERS & FRED ASTAIRE",
     "year": "1936",
@@ -41,7 +41,7 @@
       "zDepth": -175,
       "clipToFrame": true,
       "popOut": false,
-      "popScale": -0.03,
+      "popScale": 0.0,
       "popShift": {
         "x": 0,
         "y": 0
@@ -50,7 +50,7 @@
     {
       "index": 1,
       "file": "layer_01.png",
-      "label": "Art Deco Pillar & Floor Border Stripe",
+      "label": "Art Deco Pillar & Stage Drapery",
       "background": "transparent",
       "vector": {
         "vx": 64,
@@ -114,6 +114,8 @@
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "864x1152",
   "baseUrl": "./assets/swing-time",
   "thumbUrl": "./assets/swing-time/thumb.jpg"
 }
