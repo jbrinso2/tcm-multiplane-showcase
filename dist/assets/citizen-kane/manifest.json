@@ -1,9 +1,9 @@
 {
   "packId": "citizen-kane",
   "mode": "nb3_live",
-  "displayName": "Citizen Kane (1941) - Xanadu Great Hall",
-  "width": 1152,
-  "height": 864,
+  "displayName": "Citizen Kane (1941) - Xanadu Great Hall (Set-Peek)",
+  "width": 900,
+  "height": 674,
   "aspectRatio": "4:3",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
@@ -18,7 +18,7 @@
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1152x864",
   "titleSandwich": {
-    "eyebrow": "GREGG TOLAND DEEP FOCUS | 5 PLANES",
+    "eyebrow": "GREGG TOLAND DEEP FOCUS | 5 PLANES + OVERSCAN",
     "title": "CITIZEN KANE",
     "subtitle": "ORSON WELLES & GREGG TOLAND",
     "year": "1941",
@@ -94,7 +94,7 @@
     {
       "index": 3,
       "file": "layer_03.png",
-      "label": "Sculptures, Urns & Antique Harp",
+      "label": "Sculptures, Harp & Console Corner",
       "background": "transparent",
       "vector": {
         "vx": 104,
@@ -136,6 +136,8 @@
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1152x864",
   "weather": "dust",
   "baseUrl": "./assets/citizen-kane",
   "thumbUrl": "./assets/citizen-kane/thumb.jpg"

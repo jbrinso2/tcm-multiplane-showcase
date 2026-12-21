@@ -644,6 +644,12 @@
       });
       els.filmstrip.appendChild(btn);
     });
+    if (state.interacted || state.activePack) {
+      const activeChip = els.filmstrip.querySelector(".film-chip.active");
+      if (activeChip && typeof activeChip.scrollIntoView === "function") {
+        activeChip.scrollIntoView({ behavior: state.interacted ? "smooth" : "auto", inline: "center", block: "nearest" });
+      }
+    }
   }
 
   function renderLayerInspector(pack) {
@@ -891,6 +897,19 @@
       b.classList.toggle("active", b.dataset.preset === presetName);
     });
     if (!skipUrlSync) syncUrlState();
+  }
+
+  function stepPack(delta) {
+    if (!state.packs.length) return;
+    const curIdx = state.activePack
+      ? state.packs.findIndex((p) => p.packId === state.activePack.packId)
+      : 0;
+    const nextIdx = (Math.max(0, curIdx) + delta + state.packs.length) % state.packs.length;
+    const nextPack = state.packs[nextIdx];
+    if (!nextPack) return;
+    markInteracted();
+    els.packSelect.value = nextPack.packId;
+    selectPack(nextPack.packId);
   }
 
   function toggleAutoSweep(force) {
@@ -1466,6 +1485,25 @@
         setPreset("opposing");
       } else if (k === "4") {
         setPreset("vertical");
+      } else if (e.key === "[" || e.key === ",") {
+        e.preventDefault();
+        stepPack(-1);
+      } else if (e.key === "]" || e.key === ".") {
+        e.preventDefault();
+        stepPack(1);
+      } else if (k === "w") {
+        const wMode = getPackWeather(state.activePack);
+        if (wMode) {
+          state.snowEnabled = !state.snowEnabled;
+          updateWeatherVisibility();
+          showToast(`${WEATHER_META[wMode].tag} ${state.snowEnabled ? "on" : "off"}`);
+        }
+      } else if (k === "g") {
+        state.showGuides = !state.showGuides;
+        els.chkGuides.checked = state.showGuides;
+      } else if (k === "s") {
+        markInteracted();
+        toggleAutoSweep();
       }
     });
 
