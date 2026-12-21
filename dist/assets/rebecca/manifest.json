@@ -1,9 +1,9 @@
 {
   "packId": "rebecca",
   "mode": "nb3_live",
-  "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby",
-  "width": 1152,
-  "height": 864,
+  "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby (Set-Peek)",
+  "width": 900,
+  "height": 674,
   "aspectRatio": "4:3",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
@@ -18,7 +18,7 @@
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1152x864",
   "titleSandwich": {
-    "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES",
+    "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES + OVERSCAN",
     "title": "REBECCA",
     "subtitle": "ALFRED HITCHCOCK | OLIVIER & FONTAINE",
     "year": "1940",
@@ -88,7 +88,7 @@
       "popScale": 0.08,
       "popShift": {
         "x": -18,
-        "y": -12
+        "y": -10
       }
     },
     {
@@ -110,7 +110,7 @@
       "popScale": 0.11,
       "popShift": {
         "x": 18,
-        "y": -8
+        "y": 6
       }
     },
     {
@@ -131,11 +131,13 @@
       "clipToFrame": false,
       "popScale": 0.14,
       "popShift": {
-        "x": -24,
-        "y": 18
+        "x": -22,
+        "y": 16
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1152x864",
   "baseUrl": "./assets/rebecca",
   "thumbUrl": "./assets/rebecca/thumb.jpg"
 }

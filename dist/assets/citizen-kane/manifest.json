@@ -136,6 +136,7 @@
       }
     }
   ],
+  "weather": "dust",
   "baseUrl": "./assets/citizen-kane",
   "thumbUrl": "./assets/citizen-kane/thumb.jpg"
 }

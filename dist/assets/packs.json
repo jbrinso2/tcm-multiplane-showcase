@@ -284,6 +284,7 @@
       ],
       "overscan": 0.14,
       "overscanImageSize": "1344x756",
+      "weather": "rain",
       "baseUrl": "./assets/nocturne",
       "thumbUrl": "./assets/nocturne/thumb.jpg"
     },
@@ -411,9 +412,9 @@
     {
       "packId": "the-stranger",
       "mode": "nb3_live",
-      "displayName": "The Stranger (1946) - Gothic Clock Tower",
-      "width": 1344,
-      "height": 756,
+      "displayName": "The Stranger (1946) - Gothic Clock Tower (Set-Peek)",
+      "width": 1050,
+      "height": 590,
       "aspectRatio": "16:9",
       "originalFile": "original.jpg",
       "normalMap": "normal_map.jpg",
@@ -428,7 +429,7 @@
       "model": "Antigravity Native Nano Banana (image-generator)",
       "imageSize": "1344x756",
       "titleSandwich": {
-        "eyebrow": "EXPRESSIONIST NOIR | 16:9 SCULPTURAL DEPTH",
+        "eyebrow": "EXPRESSIONIST NOIR | 16:9 + OVERSCAN",
         "title": "THE STRANGER",
         "subtitle": "ORSON WELLES | GOTHIC CLOCK TOWER",
         "year": "1946",
@@ -498,7 +499,7 @@
           "popScale": 0.1,
           "popShift": {
             "x": -14,
-            "y": -12
+            "y": -10
           }
         },
         {
@@ -520,10 +521,13 @@
           "popScale": 0.15,
           "popShift": {
             "x": 28,
-            "y": -14
+            "y": -12
           }
         }
       ],
+      "overscan": 0.14,
+      "overscanImageSize": "1344x756",
+      "weather": "dust",
       "baseUrl": "./assets/the-stranger",
       "thumbUrl": "./assets/the-stranger/thumb.jpg"
     },
@@ -665,15 +669,16 @@
           }
         }
       ],
+      "weather": "dust",
       "baseUrl": "./assets/citizen-kane",
       "thumbUrl": "./assets/citizen-kane/thumb.jpg"
     },
     {
       "packId": "rebecca",
       "mode": "nb3_live",
-      "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby",
-      "width": 1152,
-      "height": 864,
+      "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby (Set-Peek)",
+      "width": 900,
+      "height": 674,
       "aspectRatio": "4:3",
       "originalFile": "original.jpg",
       "normalMap": "normal_map.jpg",
@@ -688,7 +693,7 @@
       "model": "Antigravity Native Nano Banana (image-generator)",
       "imageSize": "1152x864",
       "titleSandwich": {
-        "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES",
+        "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES + OVERSCAN",
         "title": "REBECCA",
         "subtitle": "ALFRED HITCHCOCK | OLIVIER & FONTAINE",
         "year": "1940",
@@ -758,7 +763,7 @@
           "popScale": 0.08,
           "popShift": {
             "x": -18,
-            "y": -12
+            "y": -10
           }
         },
         {
@@ -780,7 +785,7 @@
           "popScale": 0.11,
           "popShift": {
             "x": 18,
-            "y": -8
+            "y": 6
           }
         },
         {
@@ -801,20 +806,22 @@
           "clipToFrame": false,
           "popScale": 0.14,
           "popShift": {
-            "x": -24,
-            "y": 18
+            "x": -22,
+            "y": 16
           }
         }
       ],
+      "overscan": 0.14,
+      "overscanImageSize": "1152x864",
       "baseUrl": "./assets/rebecca",
       "thumbUrl": "./assets/rebecca/thumb.jpg"
     },
     {
       "packId": "double-indemnity",
       "mode": "nb3_live",
-      "displayName": "Double Indemnity (1944) - Venetian Blind Noir",
-      "width": 1152,
-      "height": 864,
+      "displayName": "Double Indemnity (1944) - Venetian Blind Noir (Set-Peek)",
+      "width": 900,
+      "height": 674,
       "aspectRatio": "4:3",
       "originalFile": "original.jpg",
       "normalMap": "normal_map.jpg",
@@ -829,7 +836,7 @@
       "model": "Antigravity Native Nano Banana (image-generator)",
       "imageSize": "1152x864",
       "titleSandwich": {
-        "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES",
+        "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES + OVERSCAN",
         "title": "DOUBLE INDEMNITY",
         "subtitle": "BILLY WILDER | MACMURRAY & STANWYCK",
         "year": "1944",
@@ -921,10 +928,13 @@
           "popScale": 0.15,
           "popShift": {
             "x": -28,
-            "y": 12
+            "y": 10
           }
         }
       ],
+      "overscan": 0.14,
+      "overscanImageSize": "1152x864",
+      "weather": "dust",
       "baseUrl": "./assets/double-indemnity",
       "thumbUrl": "./assets/double-indemnity/thumb.jpg"
     },

@@ -104,6 +104,7 @@
     spreadVal: document.getElementById("spreadVal"),
     chkGuides: document.getElementById("chkGuides"),
     snowToggleRow: document.getElementById("snowToggleRow"),
+    weatherToggleLabel: document.getElementById("weatherToggleLabel"),
     chkSnow: document.getElementById("chkSnow"),
     chkTitleVisible: document.getElementById("chkTitleVisible"),
     titleHeadlineInput: document.getElementById("titleHeadlineInput"),
@@ -126,15 +127,26 @@
   let titleMainEl = null;
   let titleSubEl = null;
   let noirRenderer = null;
-  let snowEngine = null;
+  let atmosphereEngine = null;
 
-  function createSnowEngine(bgCanvas, fgCanvas) {
+  const WEATHER_META = {
+    snow: { label: "Multi-depth falling snow", tag: "SNOW" },
+    rain: { label: "Window rain streaks", tag: "RAIN" },
+    dust: { label: "Light-beam dust motes", tag: "DUST" },
+  };
+
+  function getPackWeather(pack) {
+    const w = pack && pack.weather;
+    return w && WEATHER_META[w] ? w : "";
+  }
+
+  function createAtmosphereEngine(bgCanvas, fgCanvas) {
     if (!bgCanvas || !fgCanvas) return null;
     const bgCtx = bgCanvas.getContext("2d");
     const fgCtx = fgCanvas.getContext("2d");
     if (!bgCtx || !fgCtx) return null;
 
-    function makePool(count, minR, maxR, minV, maxV, minA, maxA) {
+    function makeSnowPool(count, minR, maxR, minV, maxV, minA, maxA) {
       const arr = [];
       for (let i = 0; i < count; i++) {
         arr.push({
@@ -151,11 +163,49 @@
       return arr;
     }
 
-    const bgFlakes = makePool(95, 0.9, 2.1, 18, 42, 0.28, 0.62);
-    const fgFlakes = makePool(48, 2.2, 4.6, 48, 98, 0.45, 0.85);
+    function makeRainPool(count) {
+      const arr = [];
+      for (let i = 0; i < count; i++) {
+        arr.push({
+          x: Math.random(),
+          y: Math.random(),
+          len: 14 + Math.random() * 12,
+          vy: 420 + Math.random() * 260,
+          vx: -18 - Math.random() * 14,
+          lw: 0.85 + Math.random() * 0.5,
+          alpha: 0.1 + Math.random() * 0.14,
+        });
+      }
+      return arr;
+    }
+
+    function makeDustPool(count, minR, maxR, minV, maxV, minA, maxA) {
+      const arr = [];
+      for (let i = 0; i < count; i++) {
+        arr.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: minR + Math.random() * (maxR - minR),
+          vx: (Math.random() < 0.5 ? -1 : 1) * (minV + Math.random() * (maxV - minV)),
+          vy: -(minV * 0.45 + Math.random() * (maxV * 0.55)),
+          swayAmp: 0.01 + Math.random() * 0.024,
+          swayFreq: 0.25 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          twinkleFreq: 0.6 + Math.random() * 1.1,
+          alpha: minA + Math.random() * (maxA - minA),
+        });
+      }
+      return arr;
+    }
+
+    const bgFlakes = makeSnowPool(95, 0.9, 2.1, 18, 42, 0.28, 0.62);
+    const fgFlakes = makeSnowPool(48, 2.2, 4.6, 48, 98, 0.45, 0.85);
+    const rainStreaks = makeRainPool(75);
+    const bgDust = makeDustPool(55, 0.65, 1.45, 4, 10, 0.12, 0.26);
+    const fgDust = makeDustPool(26, 1.8, 3.8, 6, 14, 0.14, 0.34);
     let clock = 0;
 
-    function drawLayer(canvas, ctx, flakes, dt, pxShift, pyShift, warm, isFg) {
+    function syncCanvas(canvas, ctx) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = Math.max(1, canvas.clientWidth || 640);
       const ch = Math.max(1, canvas.clientHeight || 360);
@@ -167,7 +217,11 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
+      return { cw, ch };
+    }
 
+    function drawSnowLayer(canvas, ctx, flakes, dt, pxShift, pyShift, warm, isFg) {
+      const { cw, ch } = syncCanvas(canvas, ctx);
       const rgb = warm ? "255, 244, 224" : "240, 244, 250";
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
@@ -177,43 +231,114 @@
           f.x = Math.random();
         }
         const sway = Math.sin(clock * f.swayFreq + f.phase) * f.swayAmp;
-        let sx = (f.x + sway) * cw + pxShift;
-        let sy = f.y * ch + pyShift;
-        sx = ((sx % cw) + cw) % cw;
-        sy = ((sy % ch) + ch) % ch;
+        const sx = (((f.x + sway) * cw + pxShift) % cw + cw) % cw;
+        const sy = ((f.y * ch + pyShift) % ch + ch) % ch;
 
         if (isFg) {
           const grad = ctx.createRadialGradient(sx, sy, f.r * 0.12, sx, sy, f.r);
           grad.addColorStop(0, `rgba(${rgb}, ${f.alpha.toFixed(2)})`);
           grad.addColorStop(1, `rgba(${rgb}, 0)`);
           ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(sx, sy, f.r, 0, Math.PI * 2);
-          ctx.fill();
         } else {
           ctx.fillStyle = `rgba(${rgb}, ${f.alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, f.r, 0, Math.PI * 2);
-          ctx.fill();
         }
+        ctx.beginPath();
+        ctx.arc(sx, sy, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawRainBg(canvas, ctx, dt, ptrX, ptrY, tVal, warm) {
+      const { cw, ch } = syncCanvas(canvas, ctx);
+      const rgb = warm ? "236, 228, 212" : "216, 224, 236";
+      const windX = ptrX * -24;
+      const pxShift = -ptrX * 16 - tVal * 10;
+      const pyShift = ptrY * 10;
+      ctx.lineCap = "round";
+      for (let i = 0; i < rainStreaks.length; i++) {
+        const r = rainStreaks[i];
+        r.y += (r.vy * dt) / ch;
+        r.x += ((r.vx + windX * 0.35) * dt) / cw;
+        if (r.y > 1.12) {
+          r.y = -0.08 - Math.random() * 0.08;
+          r.x = Math.random();
+        }
+        const sx = ((r.x * cw + pxShift) % cw + cw) % cw;
+        const sy = ((r.y * ch + pyShift) % ch + ch) % ch;
+        const slopeX = ((r.vx + windX * 0.28) / r.vy) * r.len;
+        ctx.strokeStyle = `rgba(${rgb}, ${r.alpha.toFixed(2)})`;
+        ctx.lineWidth = r.lw;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + slopeX, sy + r.len);
+        ctx.stroke();
+      }
+    }
+
+    function drawDustLayer(canvas, ctx, motes, dt, pxShift, pyShift, warm, isFg) {
+      const { cw, ch } = syncCanvas(canvas, ctx);
+      const rgb = warm ? "255, 228, 178" : "234, 228, 214";
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.x += (m.vx * dt) / cw;
+        m.y += (m.vy * dt) / ch;
+        if (m.x > 1.06) m.x = -0.04;
+        if (m.x < -0.06) m.x = 1.04;
+        if (m.y < -0.06) m.y = 1.04;
+        const swayX = Math.sin(clock * m.swayFreq + m.phase) * m.swayAmp;
+        const swayY = Math.cos(clock * m.swayFreq * 0.7 + m.phase) * (m.swayAmp * 0.45);
+        const sx = (((m.x + swayX) * cw + pxShift) % cw + cw) % cw;
+        const sy = (((m.y + swayY) * ch + pyShift) % ch + ch) % ch;
+        const twinkle = 0.65 + 0.35 * Math.sin(clock * m.twinkleFreq + m.phase);
+        const a = m.alpha * twinkle * (warm ? 1.15 : 1);
+
+        if (isFg) {
+          const grad = ctx.createRadialGradient(sx, sy, m.r * 0.1, sx, sy, m.r);
+          grad.addColorStop(0, `rgba(${rgb}, ${Math.min(0.45, a).toFixed(2)})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.35, a).toFixed(2)})`;
+        }
+        ctx.beginPath();
+        ctx.arc(sx, sy, m.r, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
     return {
-      stepAndRender(dt, ptrX, ptrY, tVal, warm) {
+      clearFg() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = Math.max(1, fgCanvas.clientWidth || 640);
+        const ch = Math.max(1, fgCanvas.clientHeight || 360);
+        fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fgCtx.clearRect(0, 0, cw, ch);
+      },
+      stepAndRender(mode, dt, ptrX, ptrY, tVal, warm) {
         clock += dt;
-        drawLayer(bgCanvas, bgCtx, bgFlakes, dt, -ptrX * 14 - tVal * 8, ptrY * 10, warm, false);
-        drawLayer(fgCanvas, fgCtx, fgFlakes, dt, ptrX * 42 + tVal * 28, -ptrY * 22, warm, true);
+        if (mode === "snow") {
+          drawSnowLayer(bgCanvas, bgCtx, bgFlakes, dt, -ptrX * 14 - tVal * 8, ptrY * 10, warm, false);
+          drawSnowLayer(fgCanvas, fgCtx, fgFlakes, dt, ptrX * 42 + tVal * 28, -ptrY * 22, warm, true);
+        } else if (mode === "rain") {
+          drawRainBg(bgCanvas, bgCtx, dt, ptrX, ptrY, tVal, warm);
+        } else if (mode === "dust") {
+          drawDustLayer(bgCanvas, bgCtx, bgDust, dt, -ptrX * 10 - tVal * 6, ptrY * 7, warm, false);
+          drawDustLayer(fgCanvas, fgCtx, fgDust, dt, ptrX * 28 + tVal * 18, -ptrY * 14, warm, true);
+        }
       },
     };
   }
 
   function updateWeatherVisibility() {
-    const isSnow = Boolean(state.activePack && state.activePack.weather === "snow");
-    const show = isSnow && state.snowEnabled && !state.showOriginalAB;
-    if (els.snowToggleRow) els.snowToggleRow.classList.toggle("hidden", !isSnow);
-    if (els.snowCanvasBg) els.snowCanvasBg.classList.toggle("hidden", !show);
-    if (els.snowCanvasFg) els.snowCanvasFg.classList.toggle("hidden", !show);
+    const mode = getPackWeather(state.activePack);
+    const hasWeather = Boolean(mode);
+    const showBg = hasWeather && state.snowEnabled && !state.showOriginalAB;
+    const showFg = showBg && mode !== "rain";
+    if (els.snowToggleRow) els.snowToggleRow.classList.toggle("hidden", !hasWeather);
+    if (els.weatherToggleLabel && hasWeather) els.weatherToggleLabel.textContent = WEATHER_META[mode].label;
+    if (els.snowCanvasBg) els.snowCanvasBg.classList.toggle("hidden", !showBg);
+    if (els.snowCanvasFg) els.snowCanvasFg.classList.toggle("hidden", !showFg);
+    if (!showFg && atmosphereEngine) atmosphereEngine.clearFg();
     if (els.chkSnow) els.chkSnow.checked = state.snowEnabled;
   }
 
@@ -503,7 +628,8 @@
       t.textContent = (p.titleSandwich && p.titleSandwich.title) || p.displayName || p.packId;
       const popCount = (p.layers || []).filter((l, i) => layerIsPopOut(l, i)).length;
       const tags = [];
-      if (p.weather === "snow") tags.push("SNOW");
+      const wMode = getPackWeather(p);
+      if (wMode) tags.push(WEATHER_META[wMode].tag);
       if ((Number(p.overscan) || 0) > 0) tags.push("SET-PEEK");
       const sub = document.createElement("span");
       sub.className = "film-chip-sub";
@@ -649,9 +775,9 @@
     const isLive = pack.mode === "nb3_live";
     const popCount = (pack.layers || []).filter((l, i) => layerIsPopOut(l, i)).length;
     const hasOv = (Number(pack.overscan) || 0) > 0;
-    const hasSnow = pack.weather === "snow";
+    const wMode = getPackWeather(pack);
     const badgeTags = [];
-    if (hasSnow) badgeTags.push("SNOW");
+    if (wMode) badgeTags.push(WEATHER_META[wMode].tag);
     if (hasOv) badgeTags.push("SET-PEEK");
     els.packModeBadge.textContent = isLive
       ? badgeTags.length
@@ -669,7 +795,7 @@
     mountLayerStack(pack);
     renderLayerInspector(pack);
     renderFilmstrip();
-    if (!snowEngine) snowEngine = createSnowEngine(els.snowCanvasBg, els.snowCanvasFg);
+    if (!atmosphereEngine) atmosphereEngine = createAtmosphereEngine(els.snowCanvasBg, els.snowCanvasFg);
     updateWeatherVisibility();
 
     if (!noirRenderer) noirRenderer = createNoirRenderer(els.noirCanvas);
@@ -1091,8 +1217,9 @@
     state.pointerY += state.velPtrY * dt;
 
     applyTransforms();
-    if (snowEngine && state.activePack && state.activePack.weather === "snow" && state.snowEnabled && !state.showOriginalAB) {
-      snowEngine.stepAndRender(dt, state.pointerX, state.pointerY, state.currentT, state.noirEnabled);
+    const activeWeather = getPackWeather(state.activePack);
+    if (atmosphereEngine && activeWeather && state.snowEnabled && !state.showOriginalAB) {
+      atmosphereEngine.stepAndRender(activeWeather, dt, state.pointerX, state.pointerY, state.currentT, state.noirEnabled);
     }
     requestAnimationFrame(tick);
   }

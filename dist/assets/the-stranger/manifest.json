@@ -1,9 +1,9 @@
 {
   "packId": "the-stranger",
   "mode": "nb3_live",
-  "displayName": "The Stranger (1946) - Gothic Clock Tower",
-  "width": 1344,
-  "height": 756,
+  "displayName": "The Stranger (1946) - Gothic Clock Tower (Set-Peek)",
+  "width": 1050,
+  "height": 590,
   "aspectRatio": "16:9",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
@@ -18,7 +18,7 @@
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1344x756",
   "titleSandwich": {
-    "eyebrow": "EXPRESSIONIST NOIR | 16:9 SCULPTURAL DEPTH",
+    "eyebrow": "EXPRESSIONIST NOIR | 16:9 + OVERSCAN",
     "title": "THE STRANGER",
     "subtitle": "ORSON WELLES | GOTHIC CLOCK TOWER",
     "year": "1946",
@@ -88,7 +88,7 @@
       "popScale": 0.1,
       "popShift": {
         "x": -14,
-        "y": -12
+        "y": -10
       }
     },
     {
@@ -110,10 +110,13 @@
       "popScale": 0.15,
       "popShift": {
         "x": 28,
-        "y": -14
+        "y": -12
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1344x756",
+  "weather": "dust",
   "baseUrl": "./assets/the-stranger",
   "thumbUrl": "./assets/the-stranger/thumb.jpg"
 }

@@ -1,9 +1,9 @@
 {
   "packId": "double-indemnity",
   "mode": "nb3_live",
-  "displayName": "Double Indemnity (1944) - Venetian Blind Noir",
-  "width": 1152,
-  "height": 864,
+  "displayName": "Double Indemnity (1944) - Venetian Blind Noir (Set-Peek)",
+  "width": 900,
+  "height": 674,
   "aspectRatio": "4:3",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
@@ -18,7 +18,7 @@
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1152x864",
   "titleSandwich": {
-    "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES",
+    "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES + OVERSCAN",
     "title": "DOUBLE INDEMNITY",
     "subtitle": "BILLY WILDER | MACMURRAY & STANWYCK",
     "year": "1944",
@@ -110,10 +110,13 @@
       "popScale": 0.15,
       "popShift": {
         "x": -28,
-        "y": 12
+        "y": 10
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1152x864",
+  "weather": "dust",
   "baseUrl": "./assets/double-indemnity",
   "thumbUrl": "./assets/double-indemnity/thumb.jpg"
 }

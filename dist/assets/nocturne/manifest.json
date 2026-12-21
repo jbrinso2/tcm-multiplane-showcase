@@ -138,6 +138,7 @@
   ],
   "overscan": 0.14,
   "overscanImageSize": "1344x756",
+  "weather": "rain",
   "baseUrl": "./assets/nocturne",
   "thumbUrl": "./assets/nocturne/thumb.jpg"
 }
