@@ -286,6 +286,35 @@ def center_crop_to_aspect(rgb: np.ndarray, target_w: int, target_h: int) -> np.n
     return resize_bilinear(cropped, target_w, target_h)
 
 
+def build_app_icon_png(size: int) -> bytes:
+    """Generate a darkroom-obsidian icon with overlapping brass and ivory multiplane frames."""
+    arr = np.zeros((size, size, 4), dtype=np.uint8)
+    arr[:, :, 0] = 8
+    arr[:, :, 1] = 8
+    arr[:, :, 2] = 10
+    arr[:, :, 3] = 255
+
+    def stroke_rect(x0: float, y0: float, x1: float, y1: float, thickness: int, color: tuple[int, int, int]) -> None:
+        ix0, iy0 = int(round(x0 * size)), int(round(y0 * size))
+        ix1, iy1 = int(round(x1 * size)), int(round(y1 * size))
+        t = max(2, thickness)
+        arr[iy0 : iy0 + t, ix0:ix1, :3] = color
+        arr[iy1 - t : iy1, ix0:ix1, :3] = color
+        arr[iy0:iy1, ix0 : ix0 + t, :3] = color
+        arr[iy0:iy1, ix1 - t : ix1, :3] = color
+
+    # Subtle outer vignette border
+    stroke_rect(0.06, 0.06, 0.94, 0.94, int(round(size * 0.016)), (34, 32, 29))
+    # Rear brass frame
+    stroke_rect(0.16, 0.22, 0.72, 0.68, int(round(size * 0.048)), (201, 168, 106))
+    # Fill foreground ivory frame interior to occlude rear brass cleanly
+    fx0, fy0, fx1, fy1 = int(round(0.28 * size)), int(round(0.32 * size)), int(round(0.84 * size)), int(round(0.78 * size))
+    arr[fy0:fy1, fx0:fx1, :3] = (8, 8, 10)
+    # Front warm-ivory frame
+    stroke_rect(0.28, 0.32, 0.84, 0.78, int(round(size * 0.048)), (236, 231, 220))
+    return encode_png_rgba_opt(arr)
+
+
 def fmt_mb(n_bytes: int) -> str:
     return f"{n_bytes / (1024 * 1024):.2f} MB"
 
@@ -322,8 +351,29 @@ def build_dist() -> int:
     og_bytes = encode_jpeg_rgb(og_rgb, quality=90, subsamp=TJSAMP_420)
     (DIST_DIR / "og-preview.jpg").write_bytes(og_bytes)
 
+    # Build installable PWA manifest & crisp multiplane PNG icons
+    icon_192 = build_app_icon_png(192)
+    icon_512 = build_app_icon_png(512)
+    (DIST_DIR / "icon-192.png").write_bytes(icon_192)
+    (DIST_DIR / "icon-512.png").write_bytes(icon_512)
+    manifest_obj = {
+        "name": "TCM Golden Age Multiplane Showcase",
+        "short_name": "NB3 Layers",
+        "description": "Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting.",
+        "start_url": "./",
+        "display": "standalone",
+        "background_color": "#08080a",
+        "theme_color": "#08080a",
+        "icons": [
+            {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        ],
+    }
+    manifest_bytes = (json.dumps(manifest_obj, indent=2) + "\n").encode("utf-8")
+    (DIST_DIR / "manifest.webmanifest").write_bytes(manifest_bytes)
+
     total_src = 0
-    total_dst = len(og_bytes)
+    total_dst = len(og_bytes) + len(icon_192) + len(icon_512) + len(manifest_bytes)
     packs_out: list[dict[str, Any]] = []
 
     print("== Building Optimized Static Bundle (./dist/) ==")

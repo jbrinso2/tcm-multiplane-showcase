@@ -1,0 +1,23 @@
+{
+  "name": "TCM Golden Age Multiplane Showcase",
+  "short_name": "NB3 Layers",
+  "description": "Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
