@@ -48,11 +48,21 @@
     dragStartY: 0,
     dragStartT: 0,
     interacted: false,
+    gyroEnabled: false,
+    gyroBaseBeta: null,
+    gyroBaseGamma: null,
+    gyroBound: false,
+    activePointers: new Map(),
+    isPinching: false,
+    pinchStartDist: 0,
+    pinchStartSpread: 1.0,
+    sheetDragStartY: null,
   };
 
   const els = {
     stageViewport: document.getElementById("stageViewport"),
     stageBackdropLabel: document.getElementById("stageBackdropLabel"),
+    mobileHintPill: document.getElementById("mobileHintPill"),
     stageFrame: document.getElementById("stageFrame"),
     windowBox: document.getElementById("windowBox"),
     popoutStage: document.getElementById("popoutStage"),
@@ -70,6 +80,7 @@
     btnStepFwd: document.getElementById("btnStepFwd"),
     tScrubber: document.getElementById("tScrubber"),
     captionText: document.getElementById("captionText"),
+    btnTiltGyro: document.getElementById("btnTiltGyro"),
     btnSpotlightQuick: document.getElementById("btnSpotlightQuick"),
     btnAutoSweep: document.getElementById("btnAutoSweep"),
     btnOriginalAB: document.getElementById("btnOriginalAB"),
@@ -77,7 +88,13 @@
     btnShare: document.getElementById("btnShare"),
     btnToggleHud: document.getElementById("btnToggleHud"),
     btnCloseHud: document.getElementById("btnCloseHud"),
+    hudBackdrop: document.getElementById("hudBackdrop"),
+    sheetGrabber: document.getElementById("sheetGrabber"),
     hudPanel: document.getElementById("hudPanel"),
+    btnSheetAutoSweep: document.getElementById("btnSheetAutoSweep"),
+    btnSheetOriginalAB: document.getElementById("btnSheetOriginalAB"),
+    btnSheetSnapLock: document.getElementById("btnSheetSnapLock"),
+    btnSheetShare: document.getElementById("btnSheetShare"),
     packSelect: document.getElementById("packSelect"),
     packNote: document.getElementById("packNote"),
     spreadRange: document.getElementById("spreadRange"),
@@ -126,10 +143,17 @@
     return idx >= 2;
   }
 
+  function triggerHaptic(ms = 8) {
+    try {
+      if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(ms);
+    } catch {}
+  }
+
   function markInteracted() {
     if (!state.interacted) {
       state.interacted = true;
-      els.stageBackdropLabel.classList.add("faded");
+      if (els.stageBackdropLabel) els.stageBackdropLabel.classList.add("faded");
+      if (els.mobileHintPill) els.mobileHintPill.classList.add("faded");
     }
   }
 
@@ -566,11 +590,17 @@
     if (!els.stageViewport || !els.stageFrame) return;
     const hudOpen = !document.body.classList.contains("hud-collapsed") && window.innerWidth > 980;
     const availW = Math.max(240, els.stageViewport.clientWidth - (hudOpen ? 312 : 0));
-    const availH = Math.max(200, els.stageViewport.clientHeight);
-    const padX = Math.max(24, availW * 0.095);
-    const padY = Math.max(20, availH * 0.095);
-    const safeW = Math.max(200, availW - padX * 2);
-    const safeH = Math.max(160, availH - padY * 2);
+    const availH = Math.max(160, els.stageViewport.clientHeight);
+    const isNarrow = window.innerWidth <= 680;
+    const isShortLandscape = window.innerHeight <= 500;
+    const padX = isNarrow ? Math.max(14, availW * 0.065) : Math.max(24, availW * 0.095);
+    const padY = isShortLandscape
+      ? Math.max(10, availH * 0.06)
+      : isNarrow
+        ? Math.max(14, availH * 0.075)
+        : Math.max(20, availH * 0.095);
+    const safeW = Math.max(180, availW - padX * 2);
+    const safeH = Math.max(120, availH - padY * 2);
 
     const pack = state.activePack;
     const ar = pack ? (Number(pack.width) || 1280) / (Number(pack.height) || 720) : 16 / 9;
@@ -623,8 +653,99 @@
 
   function toggleAutoSweep(force) {
     state.autoSweep = typeof force === "boolean" ? force : !state.autoSweep;
+    const label = state.autoSweep ? "Stop" : "Auto-Sweep";
     els.btnAutoSweep.classList.toggle("active", state.autoSweep);
-    els.btnAutoSweep.textContent = state.autoSweep ? "Stop" : "Auto-Sweep";
+    els.btnAutoSweep.textContent = label;
+    if (els.btnSheetAutoSweep) {
+      els.btnSheetAutoSweep.classList.toggle("active", state.autoSweep);
+      els.btnSheetAutoSweep.textContent = label;
+    }
+  }
+
+  function toggleOriginalAB() {
+    state.showOriginalAB = !state.showOriginalAB;
+    els.btnOriginalAB.classList.toggle("active", state.showOriginalAB);
+    if (els.btnSheetOriginalAB) els.btnSheetOriginalAB.classList.toggle("active", state.showOriginalAB);
+    els.originalOverlay.classList.toggle("hidden", !state.showOriginalAB);
+    updateNoirVisibility();
+  }
+
+  async function handleShare() {
+    syncUrlState();
+    const url = window.location.href;
+    const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (isCoarse && navigator && typeof navigator.share === "function") {
+      try {
+        const sceneTitle = (state.activePack && state.activePack.displayName) || "TCM Multiplane Showcase";
+        await navigator.share({ title: document.title, text: sceneTitle, url });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        showToast("Share link copied to clipboard");
+      } else {
+        window.prompt("Copy this showcase link:", url);
+      }
+    } catch {
+      window.prompt("Copy this showcase link:", url);
+    }
+  }
+
+  function handleDeviceOrientation(e) {
+    if (!state.gyroEnabled || state.isDragging || state.isPinching) return;
+    if (typeof e.beta !== "number" || typeof e.gamma !== "number") return;
+    if (state.gyroBaseBeta === null || state.gyroBaseGamma === null) {
+      state.gyroBaseBeta = e.beta;
+      state.gyroBaseGamma = e.gamma;
+    }
+    const relX = clamp((e.gamma - state.gyroBaseGamma) / 26, -1.1, 1.1);
+    const relY = clamp(-(e.beta - state.gyroBaseBeta) / 24, -1.1, 1.1);
+    state.targetPtrX = relX;
+    state.targetPtrY = relY;
+  }
+
+  async function toggleGyro() {
+    if (!els.btnTiltGyro) return;
+    if (state.gyroEnabled) {
+      state.gyroEnabled = false;
+      state.gyroBaseBeta = null;
+      state.gyroBaseGamma = null;
+      state.targetPtrX = 0;
+      state.targetPtrY = 0;
+      els.btnTiltGyro.classList.remove("active");
+      showToast("Tilt 3D off");
+      return;
+    }
+    if (typeof window.DeviceOrientationEvent !== "undefined" && typeof window.DeviceOrientationEvent.requestPermission === "function") {
+      try {
+        const res = await window.DeviceOrientationEvent.requestPermission();
+        if (res !== "granted") {
+          showToast("Motion permission denied");
+          return;
+        }
+      } catch {
+        showToast("Motion permission denied");
+        return;
+      }
+    }
+    state.gyroBaseBeta = null;
+    state.gyroBaseGamma = null;
+    if (!state.gyroBound) {
+      window.addEventListener("deviceorientation", handleDeviceOrientation, { passive: true });
+      window.addEventListener("orientationchange", () => {
+        state.gyroBaseBeta = null;
+        state.gyroBaseGamma = null;
+      });
+      state.gyroBound = true;
+    }
+    markInteracted();
+    state.gyroEnabled = true;
+    els.btnTiltGyro.classList.add("active");
+    showToast("Tilt phone to explore 3D depth");
   }
 
   function toggleSpotlight() {
@@ -639,6 +760,7 @@
       ? els.hudPanel.classList.toggle("collapsed", forceCollapse)
       : els.hudPanel.classList.toggle("collapsed");
     document.body.classList.toggle("hud-collapsed", collapsed);
+    if (els.hudBackdrop) els.hudBackdrop.classList.toggle("hidden", collapsed);
     els.btnToggleHud.setAttribute("aria-expanded", String(!collapsed));
     els.btnToggleHud.classList.toggle("active", !collapsed);
     fitStageFrame();
@@ -653,28 +775,39 @@
     const t = smoothDeadzone(state.currentT, 0.022);
     const absT = Math.abs(t);
     const locked = absT === 0;
+    const prevLocked = state.wasLocked;
     const lockFactor = smoothstep(0.0, 0.22, absT);
     const scaleK = clamp(state.frameW / 920, 0.42, 1.05);
     const maxNonDeckX = state.frameW * 0.20;
     const maxNonDeckY = state.frameH * 0.14;
     state.wasLocked = locked;
 
+    if (locked && !prevLocked && state.interacted && !state.autoSweep) {
+      triggerHaptic(8);
+    }
+
     els.stageFrame.classList.toggle("locked", locked);
     els.stageFrame.classList.toggle("mode-popout", isPopMode);
     els.stageFrame.classList.toggle("deck-exploded", isDeck && !locked);
     els.windowBox.classList.toggle("allow-overflow", isDeck && !locked);
     els.lockPill.classList.toggle("locked", locked);
+    const lockLabel = locked ? "Pop-Out" : "Lock 1:1";
     els.btnSnapLock.classList.toggle("active", locked);
-    els.btnSnapLock.textContent = locked ? "Pop-Out" : "Lock 1:1";
+    els.btnSnapLock.textContent = lockLabel;
+    if (els.btnSheetSnapLock) {
+      els.btnSheetSnapLock.classList.toggle("active", locked);
+      els.btnSheetSnapLock.textContent = lockLabel;
+    }
 
+    const compact = window.innerWidth <= 680;
     if (locked) {
-      els.lockText.textContent = "0.00 | LOCKED 1:1";
+      els.lockText.textContent = compact ? "0.00 | LOCK" : "0.00 | LOCKED 1:1";
     } else if (isPopMode) {
-      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | POP-OUT 3D`;
+      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | ${compact ? "POP" : "POP-OUT 3D"}`;
     } else if (isDeck) {
-      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | 3D DECK`;
+      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | ${compact ? "DECK" : "3D DECK"}`;
     } else {
-      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | SEPARATED`;
+      els.lockText.textContent = `${t >= 0 ? "+" : ""}${t.toFixed(2)} | ${compact ? "SPLIT" : "SEPARATED"}`;
     }
 
     if (!state.isScrubbing) {
@@ -869,11 +1002,39 @@
       ro.observe(els.stageViewport);
     }
 
+    if (els.btnTiltGyro && typeof window.DeviceOrientationEvent !== "undefined") {
+      const isTouchOrMobile = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth <= 768;
+      if (isTouchOrMobile) {
+        els.btnTiltGyro.classList.remove("hidden");
+        els.btnTiltGyro.addEventListener("click", toggleGyro);
+      }
+    }
+
+    function getPinchDistance() {
+      const pts = Array.from(state.activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+
     els.stageViewport.addEventListener("pointermove", (e) => {
+      if (state.activePointers.has(e.pointerId)) {
+        state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (state.isPinching && state.activePointers.size >= 2) {
+        const dist = getPinchDistance();
+        if (state.pinchStartDist > 12 && dist > 0) {
+          state.spread = clamp(state.pinchStartSpread * (dist / state.pinchStartDist), 0.3, 1.8);
+          els.spreadRange.value = String(state.spread.toFixed(2));
+          els.spreadVal.textContent = `${state.spread.toFixed(2)}x`;
+        }
+        return;
+      }
       const rect = els.stageFrame.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      state.targetPtrX = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1.2, 1.2);
-      state.targetPtrY = clamp(1 - ((e.clientY - rect.top) / rect.height) * 2, -1.2, 1.2);
+      if (!state.gyroEnabled || e.pointerType !== "touch" || state.isDragging) {
+        state.targetPtrX = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1.2, 1.2);
+        state.targetPtrY = clamp(1 - ((e.clientY - rect.top) / rect.height) * 2, -1.2, 1.2);
+      }
       if (state.isDragging) {
         const dx = e.clientX - state.dragStartX;
         const dy = e.clientY - state.dragStartY;
@@ -881,8 +1042,11 @@
           state.dragMoved = true;
           markInteracted();
           toggleAutoSweep(false);
+          const denom = e.pointerType === "touch"
+            ? Math.max(145, state.frameW * 0.56)
+            : Math.max(170, state.frameW * 0.44);
           const raw = clamp(
-            state.dragStartT + (dx - dy * 0.35) / Math.max(170, state.frameW * 0.44),
+            state.dragStartT + (dx - dy * 0.35) / denom,
             -1,
             1
           );
@@ -892,33 +1056,85 @@
     });
 
     els.stageViewport.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 || e.target.closest(".filmstrip, .bottom-strip, .hud-panel, .topbar")) return;
-      state.isDragging = true;
-      state.dragMoved = false;
-      state.dragStartX = e.clientX;
-      state.dragStartY = e.clientY;
-      state.dragStartT = state.targetT;
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      if (e.target.closest(".filmstrip, .bottom-strip, .hud-panel, .topbar")) return;
+      state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (typeof els.stageViewport.setPointerCapture === "function") {
         try { els.stageViewport.setPointerCapture(e.pointerId); } catch {}
+      }
+      if (state.activePointers.size === 2) {
+        state.isPinching = true;
+        state.isDragging = false;
+        state.dragMoved = true;
+        state.pinchStartDist = getPinchDistance();
+        state.pinchStartSpread = state.spread;
+        markInteracted();
+        return;
+      }
+      if (state.activePointers.size === 1) {
+        state.isDragging = true;
+        state.dragMoved = false;
+        state.dragStartX = e.clientX;
+        state.dragStartY = e.clientY;
+        state.dragStartT = state.targetT;
       }
     });
 
     const finishDrag = (e) => {
       if (state.isScrubbing) state.isScrubbing = false;
+      if (e && typeof e.pointerId === "number") {
+        state.activePointers.delete(e.pointerId);
+        if (typeof els.stageViewport.releasePointerCapture === "function") {
+          try { els.stageViewport.releasePointerCapture(e.pointerId); } catch {}
+        }
+      }
+      if (state.isPinching) {
+        if (state.activePointers.size < 2) state.isPinching = false;
+        if (state.activePointers.size === 0 && e && e.pointerType === "touch" && !state.gyroEnabled && !state.noirEnabled) {
+          state.targetPtrX = 0;
+          state.targetPtrY = 0;
+        }
+        return;
+      }
       if (!state.isDragging) return;
       state.isDragging = false;
-      if (e && typeof els.stageViewport.releasePointerCapture === "function") {
-        try { els.stageViewport.releasePointerCapture(e.pointerId); } catch {}
-      }
       if (!state.dragMoved) {
         toggleLockState();
       } else if (Math.abs(state.targetT) < MAGNET_RADIUS) {
         state.targetT = 0;
       }
+      if (e && e.pointerType === "touch" && state.activePointers.size === 0 && !state.gyroEnabled && !state.noirEnabled) {
+        state.targetPtrX = 0;
+        state.targetPtrY = 0;
+      }
     };
 
     window.addEventListener("pointerup", finishDrag);
     window.addEventListener("pointercancel", finishDrag);
+
+    if (els.hudBackdrop) {
+      els.hudBackdrop.addEventListener("click", () => toggleHud(true));
+    }
+
+    const hudHeader = els.hudPanel.querySelector(".hud-header");
+    const sheetHandles = [els.sheetGrabber, hudHeader].filter(Boolean);
+    sheetHandles.forEach((handle) => {
+      handle.addEventListener("touchstart", (e) => {
+        if (window.innerWidth > 768 || !e.touches || !e.touches[0]) return;
+        state.sheetDragStartY = e.touches[0].clientY;
+      }, { passive: true });
+      handle.addEventListener("touchmove", (e) => {
+        if (state.sheetDragStartY === null || !e.touches || !e.touches[0]) return;
+        const dy = e.touches[0].clientY - state.sheetDragStartY;
+        if (dy > 56) {
+          state.sheetDragStartY = null;
+          toggleHud(true);
+        }
+      }, { passive: true });
+      handle.addEventListener("touchend", () => {
+        state.sheetDragStartY = null;
+      }, { passive: true });
+    });
 
     els.tScrubber.addEventListener("pointerdown", () => { state.isScrubbing = true; });
     els.tScrubber.addEventListener("input", () => {
@@ -942,29 +1158,13 @@
     els.btnSpotlightQuick.addEventListener("click", toggleSpotlight);
     els.btnAutoSweep.addEventListener("click", () => { markInteracted(); toggleAutoSweep(); });
     els.btnSnapLock.addEventListener("click", toggleLockState);
-    els.btnOriginalAB.addEventListener("click", () => {
-      state.showOriginalAB = !state.showOriginalAB;
-      els.btnOriginalAB.classList.toggle("active", state.showOriginalAB);
-      els.originalOverlay.classList.toggle("hidden", !state.showOriginalAB);
-      updateNoirVisibility();
-    });
+    els.btnOriginalAB.addEventListener("click", toggleOriginalAB);
+    if (els.btnShare) els.btnShare.addEventListener("click", handleShare);
 
-    if (els.btnShare) {
-      els.btnShare.addEventListener("click", async () => {
-        syncUrlState();
-        const url = window.location.href;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(url);
-            showToast("Share link copied to clipboard");
-          } else {
-            window.prompt("Copy this showcase link:", url);
-          }
-        } catch {
-          window.prompt("Copy this showcase link:", url);
-        }
-      });
-    }
+    if (els.btnSheetAutoSweep) els.btnSheetAutoSweep.addEventListener("click", () => { markInteracted(); toggleAutoSweep(); });
+    if (els.btnSheetOriginalAB) els.btnSheetOriginalAB.addEventListener("click", toggleOriginalAB);
+    if (els.btnSheetSnapLock) els.btnSheetSnapLock.addEventListener("click", toggleLockState);
+    if (els.btnSheetShare) els.btnSheetShare.addEventListener("click", handleShare);
 
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
@@ -983,10 +1183,7 @@
         toggleAutoSweep(false);
         state.targetT = 0;
       } else if (k === "a") {
-        state.showOriginalAB = !state.showOriginalAB;
-        els.btnOriginalAB.classList.toggle("active", state.showOriginalAB);
-        els.originalOverlay.classList.toggle("hidden", !state.showOriginalAB);
-        updateNoirVisibility();
+        toggleOriginalAB();
       } else if (k === "l") {
         toggleSpotlight();
       } else if (k === "h" || k === "c") {

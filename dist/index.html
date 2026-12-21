@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>TCM Golden Age Multiplane Showcase | Nano Banana 3 Layers</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2308080a'/%3E%3Crect x='4' y='6' width='20' height='16' fill='none' stroke='%23c9a86a' stroke-width='1.8'/%3E%3Crect x='8' y='10' width='20' height='16' fill='%2308080a' stroke='%23ece7dc' stroke-width='1.6'/%3E%3C/svg%3E" />
   <meta name="description" content="Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting on classic Hollywood cinema stills." />
@@ -27,19 +30,22 @@
         <span id="packModeBadge" class="mode-badge">LOADING</span>
       </div>
       <div class="topbar-actions">
+        <button id="btnTiltGyro" class="btn btn-ghost mobile-only-btn hidden" type="button" title="Tilt phone to steer 3D depth and spotlight">
+          Tilt 3D
+        </button>
         <button id="btnSpotlightQuick" class="btn btn-ghost" type="button" title="Toggle adaptive Noir Spotlight (L)">
           Spotlight
         </button>
-        <button id="btnAutoSweep" class="btn btn-ghost" type="button" title="Hands-free cinema breathing sweep">
+        <button id="btnAutoSweep" class="btn btn-ghost desktop-action" type="button" title="Hands-free cinema breathing sweep">
           Auto-Sweep
         </button>
-        <button id="btnOriginalAB" class="btn btn-ghost" type="button" title="Compare against untouched source still (A)">
+        <button id="btnOriginalAB" class="btn btn-ghost desktop-action" type="button" title="Compare against untouched source still (A)">
           A/B
         </button>
-        <button id="btnSnapLock" class="btn btn-ghost" type="button" title="Toggle exact 1:1 lock vs Pop-Out (Space)">
+        <button id="btnSnapLock" class="btn btn-ghost desktop-action" type="button" title="Toggle exact 1:1 lock vs Pop-Out (Space)">
           Lock 1:1
         </button>
-        <button id="btnShare" class="btn btn-ghost" type="button" title="Copy shareable deep link to current scene and mode">
+        <button id="btnShare" class="btn btn-ghost desktop-action" type="button" title="Copy shareable deep link to current scene and mode">
           Share
         </button>
         <button id="btnToggleHud" class="btn btn-brass" type="button" aria-expanded="false" aria-controls="hudPanel" title="Toggle Studio HUD (H)">
@@ -52,6 +58,9 @@
       <div id="stageBackdropLabel" class="stage-backdrop-label" aria-hidden="true">
         <span>WHEEL OR DRAG TO SEPARATE</span>
         <span>CLICK OR SPACE TO LOCK 1:1 | ARROWS FINE-TUNE | L SPOTLIGHT | H CONTROLS</span>
+      </div>
+      <div id="mobileHintPill" class="mobile-hint-pill" aria-hidden="true">
+        DRAG TO SEPARATE | TAP TO LOCK | PINCH SPREAD
       </div>
 
       <div id="scenePerspective" class="scene-perspective">
@@ -111,10 +120,20 @@
 
   <div id="shareToast" class="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
+  <div id="hudBackdrop" class="hud-backdrop hidden" aria-hidden="true"></div>
+
   <aside id="hudPanel" class="hud-panel collapsed" aria-label="Studio Controls HUD">
+    <div class="sheet-grabber" id="sheetGrabber" aria-hidden="true"><span></span></div>
     <div class="hud-header">
       <h2>Studio Controls</h2>
       <button id="btnCloseHud" class="icon-btn" type="button" aria-label="Collapse HUD">&times;</button>
+    </div>
+
+    <div class="hud-section mobile-quick-actions">
+      <button id="btnSheetAutoSweep" class="btn btn-ghost" type="button">Auto-Sweep</button>
+      <button id="btnSheetOriginalAB" class="btn btn-ghost" type="button">A/B Still</button>
+      <button id="btnSheetSnapLock" class="btn btn-ghost" type="button">Lock 1:1</button>
+      <button id="btnSheetShare" class="btn btn-ghost" type="button">Share</button>
     </div>
 
     <div class="hud-section">
