@@ -1,0 +1,141 @@
+{
+  "packId": "nocturne",
+  "mode": "nb3_live",
+  "displayName": "Noir Penthouse Staircase (16:9 HD)",
+  "width": 1344,
+  "height": 756,
+  "aspectRatio": "16:9",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "noir_hd_master_1797812675553.jpg",
+    "film": "Noir Hd Master 1797812675553",
+    "year": "Classic Era",
+    "cast": "Archival still",
+    "license": "User-supplied",
+    "pageUrl": null
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1344x756",
+  "titleSandwich": {
+    "eyebrow": "NANO BANANA 3 | 5-PLANE 16:9 STUDY",
+    "title": "NOCTURNE",
+    "subtitle": "SILVER-GELATIN CHIASCURO STUDY",
+    "year": "1946",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Rain-Streaked Atrium & Skyline",
+      "background": "opaque",
+      "vector": {
+        "vx": -98,
+        "vy": -24,
+        "scale": -0.035,
+        "rot": -0.75
+      },
+      "vertical": -66,
+      "pointerDepth": 6,
+      "zDepth": -180,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": -0.03,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Curved Marble Staircase & Balustrade",
+      "background": "transparent",
+      "vector": {
+        "vx": 68,
+        "vy": -38,
+        "scale": -0.01,
+        "rot": 0.5
+      },
+      "vertical": -30,
+      "pointerDepth": 18,
+      "zDepth": -70,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": 0.015,
+      "popShift": {
+        "x": 0,
+        "y": 6
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Gentleman in White-Tie Tuxedo",
+      "background": "transparent",
+      "vector": {
+        "vx": -128,
+        "vy": 26,
+        "scale": 0.02,
+        "rot": -1.1
+      },
+      "vertical": 12,
+      "pointerDepth": 30,
+      "zDepth": 80,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.08,
+      "popShift": {
+        "x": -14,
+        "y": -18
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Woman in Satin Evening Gown",
+      "background": "transparent",
+      "vector": {
+        "vx": 104,
+        "vy": 22,
+        "scale": 0.035,
+        "rot": 0.85
+      },
+      "vertical": 48,
+      "pointerDepth": 42,
+      "zDepth": 175,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.12,
+      "popShift": {
+        "x": 20,
+        "y": -12
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.png",
+      "label": "Fluted Column & Chandelier Edge",
+      "background": "transparent",
+      "vector": {
+        "vx": 156,
+        "vy": 58,
+        "scale": 0.065,
+        "rot": 1.4
+      },
+      "vertical": 98,
+      "pointerDepth": 58,
+      "zDepth": 270,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.14,
+      "popShift": {
+        "x": -8,
+        "y": -14
+      }
+    }
+  ],
+  "baseUrl": "./assets/nocturne",
+  "thumbUrl": "./assets/nocturne/thumb.jpg"
+}

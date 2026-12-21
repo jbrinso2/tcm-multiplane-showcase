@@ -1,0 +1,128 @@
+{
+  "packId": "toast-of-new-york",
+  "mode": "nb3_live",
+  "displayName": "The Toast of New York (1937)",
+  "width": 1152,
+  "height": 864,
+  "aspectRatio": "4:3",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "file": "fallback.jpg",
+    "path": "/mnt/shared/Documents/Antigravity/workspace/nb3-parallax-poc/assets/source/fallback.jpg",
+    "title": "File:Toast of New York Cary Grant Thelma Leeds.jpg",
+    "film": "Classic Hollywood Publicity Still",
+    "year": "1930s-1940s",
+    "cast": "Cary Grant",
+    "description": "Photo from the 1937 film The Toast of New York . Thelma Leeds and Cary Grant are at left. Note this is a larger, better quality photo in greyscale than the image in the trade magazine. The RKO multi-page ad covering pages 41-45 has no copyright marks on any of",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toast_of_New_York_Cary_Grant_Thelma_Leeds.jpg",
+    "width": 1600,
+    "height": 1223,
+    "mimeType": "image/jpeg",
+    "sizeBytes": 858042,
+    "aspectRatio": "4:3",
+    "score": 68.0
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1152x864",
+  "titleSandwich": {
+    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 4:3",
+    "title": "TOAST OF NEW YORK",
+    "subtitle": "CARY GRANT & THELMA LEEDS",
+    "year": "1937",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Theater Box Curtains & Sconce Plate",
+      "background": "opaque",
+      "vector": {
+        "vx": -86,
+        "vy": -22,
+        "scale": -0.03,
+        "rot": -0.8
+      },
+      "vertical": -56,
+      "pointerDepth": 8,
+      "zDepth": -175,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": -0.03,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Cary Grant, Edward Arnold & Jack Oakie",
+      "background": "transparent",
+      "vector": {
+        "vx": 64,
+        "vy": -30,
+        "scale": 0.0,
+        "rot": 0.55
+      },
+      "vertical": -18,
+      "pointerDepth": 20,
+      "zDepth": -30,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": 0.025,
+      "popShift": {
+        "x": 10,
+        "y": -6
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Carved Baroque Balcony Ledge",
+      "background": "transparent",
+      "vector": {
+        "vx": -48,
+        "vy": 28,
+        "scale": 0.025,
+        "rot": -0.65
+      },
+      "vertical": 30,
+      "pointerDepth": 34,
+      "zDepth": 85,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": 0.04,
+      "popShift": {
+        "x": 0,
+        "y": 12
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Thelma Leeds (Feathered Gown & Hat)",
+      "background": "transparent",
+      "vector": {
+        "vx": 132,
+        "vy": 46,
+        "scale": 0.055,
+        "rot": 1.25
+      },
+      "vertical": 82,
+      "pointerDepth": 52,
+      "zDepth": 245,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.13,
+      "popShift": {
+        "x": -34,
+        "y": 12
+      }
+    }
+  ],
+  "baseUrl": "./assets/toast-of-new-york",
+  "thumbUrl": "./assets/toast-of-new-york/thumb.jpg"
+}

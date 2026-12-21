@@ -1,0 +1,128 @@
+{
+  "packId": "indiscreet",
+  "mode": "nb3_live",
+  "displayName": "Indiscreet (1958) - Cary Grant & Ingrid Bergman",
+  "width": 1152,
+  "height": 864,
+  "aspectRatio": "4:3",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "file": "primary.jpg",
+    "path": "/mnt/shared/Documents/Antigravity/workspace/nb3-parallax-poc/assets/source/primary.jpg",
+    "title": "File:Grant Bergman Indiscreet Still.jpg",
+    "film": "Classic Hollywood Publicity Still",
+    "year": "1930s-1940s",
+    "cast": "Cary Grant",
+    "description": "Cary Grant &amp; Ingrid Bergman taken for film Indiscreet (1958). See also film still . No copyright notice.",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Grant_Bergman_Indiscreet_Still.jpg",
+    "width": 1496,
+    "height": 1204,
+    "mimeType": "image/jpeg",
+    "sizeBytes": 687410,
+    "aspectRatio": "5:4",
+    "score": 91.96
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1152x864",
+  "titleSandwich": {
+    "eyebrow": "PUBLIC-DOMAIN STILL | 4:3",
+    "title": "INDISCREET",
+    "subtitle": "CARY GRANT & INGRID BERGMAN",
+    "year": "1958",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Drawing Room Background Plate (Inpainted)",
+      "background": "opaque",
+      "vector": {
+        "vx": -82,
+        "vy": -20,
+        "scale": -0.03,
+        "rot": -0.8
+      },
+      "vertical": -52,
+      "pointerDepth": 8,
+      "zDepth": -175,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": -0.03,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Cary Grant (White-Tie Tuxedo)",
+      "background": "transparent",
+      "vector": {
+        "vx": 56,
+        "vy": -28,
+        "scale": 0.0,
+        "rot": 0.5
+      },
+      "vertical": -16,
+      "pointerDepth": 18,
+      "zDepth": 80,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.075,
+      "popShift": {
+        "x": -16,
+        "y": -12
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Ingrid Bergman (Two-Tone Evening Gown)",
+      "background": "transparent",
+      "vector": {
+        "vx": -42,
+        "vy": 26,
+        "scale": 0.025,
+        "rot": -0.6
+      },
+      "vertical": 28,
+      "pointerDepth": 32,
+      "zDepth": 150,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.095,
+      "popShift": {
+        "x": 18,
+        "y": -10
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Foreground Plush Sofa Cushions",
+      "background": "transparent",
+      "vector": {
+        "vx": 124,
+        "vy": 44,
+        "scale": 0.055,
+        "rot": 1.2
+      },
+      "vertical": 76,
+      "pointerDepth": 50,
+      "zDepth": 245,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.1,
+      "popShift": {
+        "x": 16,
+        "y": 20
+      }
+    }
+  ],
+  "baseUrl": "./assets/indiscreet",
+  "thumbUrl": "./assets/indiscreet/thumb.jpg"
+}

@@ -1,0 +1,119 @@
+{
+  "packId": "swing-time",
+  "mode": "nb3_live",
+  "displayName": "Swing Time (1936) - Ginger & Fred",
+  "width": 864,
+  "height": 1152,
+  "aspectRatio": "3:4",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "ginger_rogers.jpg",
+    "film": "Ginger Rogers",
+    "year": "Classic Era",
+    "cast": "Archival still",
+    "license": "User-supplied",
+    "pageUrl": null
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "864x1152",
+  "titleSandwich": {
+    "eyebrow": "RKO PUBLIC-DOMAIN STILL | 3:4",
+    "title": "SWING TIME",
+    "subtitle": "GINGER ROGERS & FRED ASTAIRE",
+    "year": "1936",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Ballroom Curtains & Glossy Floor Plate",
+      "background": "opaque",
+      "vector": {
+        "vx": -86,
+        "vy": -22,
+        "scale": -0.03,
+        "rot": -0.8
+      },
+      "vertical": -56,
+      "pointerDepth": 8,
+      "zDepth": -175,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": -0.03,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Art Deco Pillar & Floor Border Stripe",
+      "background": "transparent",
+      "vector": {
+        "vx": 64,
+        "vy": -30,
+        "scale": 0.0,
+        "rot": 0.55
+      },
+      "vertical": -18,
+      "pointerDepth": 20,
+      "zDepth": -55,
+      "clipToFrame": true,
+      "popOut": false,
+      "popScale": 0.01,
+      "popShift": {
+        "x": 6,
+        "y": 4
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Fred Astaire (Mid-Leap Tuxedo)",
+      "background": "transparent",
+      "vector": {
+        "vx": -48,
+        "vy": 28,
+        "scale": 0.025,
+        "rot": -0.65
+      },
+      "vertical": 30,
+      "pointerDepth": 34,
+      "zDepth": 110,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.1,
+      "popShift": {
+        "x": 28,
+        "y": -18
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Ginger Rogers (Ruffled Satin Gown)",
+      "background": "transparent",
+      "vector": {
+        "vx": 132,
+        "vy": 46,
+        "scale": 0.055,
+        "rot": 1.25
+      },
+      "vertical": 82,
+      "pointerDepth": 52,
+      "zDepth": 235,
+      "clipToFrame": false,
+      "popOut": true,
+      "popScale": 0.14,
+      "popShift": {
+        "x": -28,
+        "y": -16
+      }
+    }
+  ],
+  "baseUrl": "./assets/swing-time",
+  "thumbUrl": "./assets/swing-time/thumb.jpg"
+}

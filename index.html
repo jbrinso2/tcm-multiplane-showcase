@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCM Golden Age Multiplane Showcase | Nano Banana 3 Layers</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2308080a'/%3E%3Crect x='4' y='6' width='20' height='16' fill='none' stroke='%23c9a86a' stroke-width='1.8'/%3E%3Crect x='8' y='10' width='20' height='16' fill='%2308080a' stroke='%23ece7dc' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting on classic Hollywood cinema stills." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TCM Golden Age Multiplane Showcase | Nano Banana 3 Layers" />
+  <meta property="og:description" content="Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting on classic cinema stills." />
+  <meta property="og:image" content="./og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TCM Golden Age Multiplane Showcase" />
+  <meta name="twitter:description" content="Interactive frame-breaking 3D parallax, live editable typography, and WebGL normal-map noir relighting on classic cinema stills." />
+  <meta name="twitter:image" content="./og-preview.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hud-collapsed">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">NB3 Pop-Out Showcase</span>
+      <span id="packModeBadge" class="mode-badge">LOADING</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnSpotlightQuick" class="btn btn-ghost" type="button" title="Toggle adaptive Noir Spotlight (L)">
+        Spotlight
+      </button>
+      <button id="btnAutoSweep" class="btn btn-ghost" type="button" title="Hands-free cinema breathing sweep">
+        Auto-Sweep
+      </button>
+      <button id="btnOriginalAB" class="btn btn-ghost" type="button" title="Compare against untouched source still (A)">
+        A/B
+      </button>
+      <button id="btnSnapLock" class="btn btn-ghost" type="button" title="Toggle exact 1:1 lock vs Pop-Out (Space)">
+        Lock 1:1
+      </button>
+      <button id="btnShare" class="btn btn-ghost" type="button" title="Copy shareable deep link to current scene and mode">
+        Share
+      </button>
+      <button id="btnToggleHud" class="btn btn-brass" type="button" aria-expanded="false" aria-controls="hudPanel" title="Toggle Studio HUD (H)">
+        Controls
+      </button>
+    </div>
+  </header>
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+  <main id="scrollTrack" class="scroll-track">
+    <section id="stageViewport" class="stage-viewport" aria-label="Interactive frame-breaking multiplane stage">
+      <div id="stageBackdropLabel" class="stage-backdrop-label" aria-hidden="true">
+        <span>CLICK TO TOGGLE LOCK / POP-OUT</span>
+        <span>SCROLL OR DRAG TO EXPLODE | 1-4 MODES | L SPOTLIGHT | H CONTROLS</span>
+      </div>
+
+      <div id="scenePerspective" class="scene-perspective">
+        <div id="stageFrame" class="stage-frame mode-popout">
+          <div id="windowBox" class="window-box">
+            <div id="checkerBg" class="checker-bg hidden" aria-hidden="true"></div>
+            <div class="window-vignette" aria-hidden="true"></div>
+          </div>
+          <div id="popoutStage" class="popout-stage"></div>
+          <div id="stageLoader" class="stage-loader hidden" aria-hidden="true"><span>Decoding layers...</span></div>
+
+          <img id="originalOverlay" class="original-overlay hidden" alt="Untouched source still for A/B lock verification" />
+          <canvas id="noirCanvas" class="noir-canvas hidden" aria-hidden="true"></canvas>
+
+          <div id="registrationCrosshair" class="registration-crosshair" aria-hidden="true">
+            <span class="tick tick-tl"></span>
+            <span class="tick tick-tr"></span>
+            <span class="tick tick-bl"></span>
+            <span class="tick tick-br"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="filmstrip" class="filmstrip" aria-label="Scene switcher"></nav>
+
+      <div class="bottom-strip">
+        <div class="lock-pill" id="lockPill">
+          <span class="lock-indicator" id="lockIndicator"></span>
+          <span id="lockText" class="mono">0.00 | LOCKED 1:1</span>
+        </div>
+
+        <div class="mode-strip" role="group" aria-label="Motion preset">
+          <button type="button" class="mini-mode active" data-preset="popout">Pop-Out 3D</button>
+          <button type="button" class="mini-mode" data-preset="deck">3D Deck</button>
+          <button type="button" class="mini-mode" data-preset="opposing">Multi-Axis</button>
+          <button type="button" class="mini-mode" data-preset="vertical">Vertical</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <span class="zero-notch" aria-hidden="true"></span>
+          <input id="tScrubber" type="range" min="-1" max="1" step="0.005" value="0.62" aria-label="Normalized parallax offset" />
+        </div>
+
+        <div class="source-caption" id="sourceCaption">
+          <span id="captionText">Loading pack...</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="hudPanel" class="hud-panel collapsed" aria-label="Studio Controls HUD">
+    <div class="hud-header">
+      <h2>Studio Controls</h2>
+      <button id="btnCloseHud" class="icon-btn" type="button" aria-label="Collapse HUD">&times;</button>
+    </div>
+
+    <div class="hud-section">
+      <label class="hud-label" for="packSelect">Active Scene</label>
+      <select id="packSelect" class="hud-select"></select>
+      <p id="packNote" class="hud-note"></p>
+    </div>
+
+    <div class="hud-section">
+      <span class="hud-label">Depth &amp; Plane Guides</span>
+      <label class="slider-row">
+        <span>Spread</span>
+        <input id="spreadRange" type="range" min="0.25" max="2.2" step="0.05" value="1.15" />
+        <span id="spreadVal" class="mono">1.15x</span>
+      </label>
+      <label class="toggle-row">
+        <input id="chkGuides" type="checkbox" />
+        <span>Show plane borders &amp; depth tags</span>
+      </label>
+    </div>
+
+    <div class="hud-section">
+      <span class="hud-label">Live Editable Title Sandwich</span>
+      <label class="toggle-row">
+        <input id="chkTitleVisible" type="checkbox" checked />
+        <span>Show title card inside depth stack</span>
+      </label>
+      <div class="edit-grid">
+        <input id="titleHeadlineInput" class="hud-input" type="text" placeholder="Headline" aria-label="Live title headline" />
+        <input id="titleCreditInput" class="hud-input" type="text" placeholder="Credit / Subtitle" aria-label="Live title subtitle" />
+      </div>
+      <label class="slider-row">
+        <span>Depth Slot</span>
+        <input id="titleSlotRange" type="range" min="0" max="4" step="1" value="1" />
+        <span id="titleSlotVal" class="mono">After L1</span>
+      </label>
+    </div>
+
+    <div class="hud-section">
+      <span class="hud-label">Adaptive Noir Spotlight (3D Normals)</span>
+      <label class="toggle-row">
+        <input id="chkNoirLight" type="checkbox" />
+        <span>Spotlight + moving cast shadows</span>
+      </label>
+      <label class="toggle-row">
+        <input id="chkGobo" type="checkbox" checked />
+        <span>Venetian-blind gobo slats</span>
+      </label>
+      <label class="toggle-row">
+        <input id="chkRawNormals" type="checkbox" />
+        <span>View raw RGB surface normals</span>
+      </label>
+      <label class="slider-row">
+        <span>Warmth</span>
+        <input id="lightWarmthRange" type="range" min="0" max="1" step="0.05" value="0.35" />
+        <span id="lightWarmthVal" class="mono">35%</span>
+      </label>
+      <p id="normalStatus" class="hud-note"></p>
+    </div>
+
+    <div class="hud-section">
+      <div class="hud-label-row">
+        <span class="hud-label">Layer Inspector</span>
+        <label class="mini-toggle">
+          <input id="chkChecker" type="checkbox" />
+          <span>Alpha Grid</span>
+        </label>
+      </div>
+      <div id="layerList" class="layer-list"></div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

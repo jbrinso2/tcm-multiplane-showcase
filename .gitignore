@@ -1,0 +1,18 @@
+# Uncompressed master assets & raw sources (dist/ is tracked for zero-build deploys)
+assets/source/
+assets/scene_*/
+assets/nb3_live/
+assets/demo/
+
+# Local private notes (never push to public repo)
+GOAT-CARDS-SWARM-KICKOFFS.md
+
+# Secrets & local runtime artifacts
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.wrangler/
+.DS_Store
