@@ -1,6 +1,414 @@
 {
   "packs": [
     {
+      "packId": "bedford-falls-christmas",
+      "mode": "nb3_live",
+      "displayName": "Bedford Falls (1946) - Christmas Eve Snow",
+      "width": 1050,
+      "height": 590,
+      "aspectRatio": "16:9",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "Bedford Falls Main Street (1946 Homage)",
+        "film": "Christmas Eve Snowstorm Study",
+        "year": "1946",
+        "cast": "Original 1946 holiday homage",
+        "license": "AI-generated homage",
+        "pageUrl": null
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1344x756",
+      "titleSandwich": {
+        "eyebrow": "CAPRA HOLIDAY NOIR | 5 PLANES + SNOW",
+        "title": "BEDFORD FALLS",
+        "subtitle": "CHRISTMAS EVE 1946 | SNOW & SET-PEEK",
+        "year": "1946",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Snowy Main Street & Bijou Marquee",
+          "background": "opaque",
+          "vector": {
+            "vx": -98,
+            "vy": -24,
+            "scale": -0.035,
+            "rot": -0.75
+          },
+          "vertical": -66,
+          "pointerDepth": 8,
+          "zDepth": -195,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "1940s Sedan, Lamps & Garlands",
+          "background": "transparent",
+          "vector": {
+            "vx": 68,
+            "vy": -38,
+            "scale": -0.01,
+            "rot": 0.5
+          },
+          "vertical": -30,
+          "pointerDepth": 18,
+          "zDepth": -75,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.015,
+          "popShift": {
+            "x": -8,
+            "y": -2
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Joyful Man in Overcoat & Fedora",
+          "background": "transparent",
+          "vector": {
+            "vx": -128,
+            "vy": 26,
+            "scale": 0.02,
+            "rot": -1.1
+          },
+          "vertical": 12,
+          "pointerDepth": 36,
+          "zDepth": 95,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.09,
+          "popShift": {
+            "x": 4,
+            "y": -12
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Ornate Streetlamp & Pine Wreath",
+          "background": "transparent",
+          "vector": {
+            "vx": 104,
+            "vy": 22,
+            "scale": 0.035,
+            "rot": 0.85
+          },
+          "vertical": 48,
+          "pointerDepth": 48,
+          "zDepth": 195,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.12,
+          "popShift": {
+            "x": 22,
+            "y": -10
+          }
+        },
+        {
+          "index": 4,
+          "file": "layer_04.png",
+          "label": "Snow-Laden Pine Boughs & Icicles",
+          "background": "transparent",
+          "vector": {
+            "vx": 156,
+            "vy": 58,
+            "scale": 0.065,
+            "rot": 1.4
+          },
+          "vertical": 98,
+          "pointerDepth": 58,
+          "zDepth": 265,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.14,
+          "popShift": {
+            "x": -20,
+            "y": -10
+          }
+        }
+      ],
+      "overscan": 0.14,
+      "overscanImageSize": "1344x756",
+      "weather": "snow",
+      "baseUrl": "./assets/bedford-falls-christmas",
+      "thumbUrl": "./assets/bedford-falls-christmas/thumb.jpg"
+    },
+    {
+      "packId": "nocturne",
+      "mode": "nb3_live",
+      "displayName": "Nocturne (1946) - Art Deco Atrium (Set-Peek)",
+      "width": 1050,
+      "height": 590,
+      "aspectRatio": "16:9",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "Nocturne Art Deco Atrium (Set-Peek)",
+        "film": "Classic Noir Homage",
+        "year": "1946",
+        "cast": "Original 1946 chiaroscuro study",
+        "license": "AI-generated homage",
+        "pageUrl": null
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1344x756",
+      "titleSandwich": {
+        "eyebrow": "NANO BANANA 3 | 5 PLANES + OVERSCAN",
+        "title": "NOCTURNE",
+        "subtitle": "SILVER-GELATIN CHIAROSCURO | SET-PEEK",
+        "year": "1946",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Rain-Streaked Atrium & Skyline",
+          "background": "opaque",
+          "vector": {
+            "vx": -98,
+            "vy": -24,
+            "scale": -0.035,
+            "rot": -0.75
+          },
+          "vertical": -66,
+          "pointerDepth": 8,
+          "zDepth": -195,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Curved Marble Staircase & Balustrade",
+          "background": "transparent",
+          "vector": {
+            "vx": 68,
+            "vy": -38,
+            "scale": -0.01,
+            "rot": 0.5
+          },
+          "vertical": -30,
+          "pointerDepth": 20,
+          "zDepth": -70,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.015,
+          "popShift": {
+            "x": 0,
+            "y": 6
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Gentleman in White-Tie Tuxedo",
+          "background": "transparent",
+          "vector": {
+            "vx": -128,
+            "vy": 26,
+            "scale": 0.02,
+            "rot": -1.1
+          },
+          "vertical": 12,
+          "pointerDepth": 34,
+          "zDepth": 90,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.08,
+          "popShift": {
+            "x": -14,
+            "y": -14
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Woman in Satin Evening Gown",
+          "background": "transparent",
+          "vector": {
+            "vx": 104,
+            "vy": 22,
+            "scale": 0.035,
+            "rot": 0.85
+          },
+          "vertical": 48,
+          "pointerDepth": 44,
+          "zDepth": 175,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.11,
+          "popShift": {
+            "x": 18,
+            "y": -10
+          }
+        },
+        {
+          "index": 4,
+          "file": "layer_04.png",
+          "label": "Full Column & Crystal Chandelier",
+          "background": "transparent",
+          "vector": {
+            "vx": 156,
+            "vy": 58,
+            "scale": 0.065,
+            "rot": 1.4
+          },
+          "vertical": 98,
+          "pointerDepth": 60,
+          "zDepth": 270,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.14,
+          "popShift": {
+            "x": -12,
+            "y": -10
+          }
+        }
+      ],
+      "overscan": 0.14,
+      "overscanImageSize": "1344x756",
+      "baseUrl": "./assets/nocturne",
+      "thumbUrl": "./assets/nocturne/thumb.jpg"
+    },
+    {
+      "packId": "indiscreet",
+      "mode": "nb3_live",
+      "displayName": "Indiscreet (1958) - Drawing Room (Set-Peek)",
+      "width": 900,
+      "height": 674,
+      "aspectRatio": "4:3",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "File:Grant Bergman Indiscreet Still.jpg",
+        "film": "Indiscreet",
+        "year": "1958",
+        "cast": "Cary Grant, Ingrid Bergman",
+        "license": "Public domain (AI set-peek outpaint)",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Grant_Bergman_Indiscreet_Still.jpg"
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1152x864",
+      "titleSandwich": {
+        "eyebrow": "PUBLIC-DOMAIN STILL | 4 PLANES + OVERSCAN",
+        "title": "INDISCREET",
+        "subtitle": "CARY GRANT & INGRID BERGMAN | SET-PEEK",
+        "year": "1958",
+        "afterLayerIndex": 0
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Regency Drawing Room & Fireplace",
+          "background": "opaque",
+          "vector": {
+            "vx": -86,
+            "vy": -22,
+            "scale": -0.03,
+            "rot": -0.8
+          },
+          "vertical": -56,
+          "pointerDepth": 8,
+          "zDepth": -185,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Cary Grant (White-Tie Tuxedo)",
+          "background": "transparent",
+          "vector": {
+            "vx": 64,
+            "vy": -30,
+            "scale": 0.0,
+            "rot": 0.55
+          },
+          "vertical": -18,
+          "pointerDepth": 26,
+          "zDepth": 85,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.075,
+          "popShift": {
+            "x": -18,
+            "y": -10
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Ingrid Bergman (Evening Gown)",
+          "background": "transparent",
+          "vector": {
+            "vx": -48,
+            "vy": 28,
+            "scale": 0.025,
+            "rot": -0.65
+          },
+          "vertical": 30,
+          "pointerDepth": 38,
+          "zDepth": 155,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.095,
+          "popShift": {
+            "x": 18,
+            "y": -8
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Foreground Plush Sofa Cushions",
+          "background": "transparent",
+          "vector": {
+            "vx": 132,
+            "vy": 46,
+            "scale": 0.055,
+            "rot": 1.25
+          },
+          "vertical": 82,
+          "pointerDepth": 54,
+          "zDepth": 245,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.12,
+          "popShift": {
+            "x": 12,
+            "y": 16
+          }
+        }
+      ],
+      "overscan": 0.14,
+      "overscanImageSize": "1152x864",
+      "baseUrl": "./assets/indiscreet",
+      "thumbUrl": "./assets/indiscreet/thumb.jpg"
+    },
+    {
       "packId": "the-stranger",
       "mode": "nb3_live",
       "displayName": "The Stranger (1946) - Gothic Clock Tower",
@@ -521,147 +929,6 @@
       "thumbUrl": "./assets/double-indemnity/thumb.jpg"
     },
     {
-      "packId": "nocturne",
-      "mode": "nb3_live",
-      "displayName": "Noir Penthouse Staircase (16:9 HD)",
-      "width": 1344,
-      "height": 756,
-      "aspectRatio": "16:9",
-      "originalFile": "original.jpg",
-      "normalMap": "normal_map.jpg",
-      "source": {
-        "title": "noir_hd_master_1797812675553.jpg",
-        "film": "Noir Hd Master 1797812675553",
-        "year": "Classic Era",
-        "cast": "Archival still",
-        "license": "User-supplied",
-        "pageUrl": null
-      },
-      "model": "Antigravity Native Nano Banana (image-generator)",
-      "imageSize": "1344x756",
-      "titleSandwich": {
-        "eyebrow": "NANO BANANA 3 | 5-PLANE 16:9 STUDY",
-        "title": "NOCTURNE",
-        "subtitle": "SILVER-GELATIN CHIASCURO STUDY",
-        "year": "1946",
-        "afterLayerIndex": 1
-      },
-      "layers": [
-        {
-          "index": 0,
-          "file": "layer_00.jpg",
-          "label": "Rain-Streaked Atrium & Skyline",
-          "background": "opaque",
-          "vector": {
-            "vx": -98,
-            "vy": -24,
-            "scale": -0.035,
-            "rot": -0.75
-          },
-          "vertical": -66,
-          "pointerDepth": 6,
-          "zDepth": -180,
-          "clipToFrame": true,
-          "popOut": false,
-          "popScale": -0.03,
-          "popShift": {
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "index": 1,
-          "file": "layer_01.png",
-          "label": "Curved Marble Staircase & Balustrade",
-          "background": "transparent",
-          "vector": {
-            "vx": 68,
-            "vy": -38,
-            "scale": -0.01,
-            "rot": 0.5
-          },
-          "vertical": -30,
-          "pointerDepth": 18,
-          "zDepth": -70,
-          "clipToFrame": true,
-          "popOut": false,
-          "popScale": 0.015,
-          "popShift": {
-            "x": 0,
-            "y": 6
-          }
-        },
-        {
-          "index": 2,
-          "file": "layer_02.png",
-          "label": "Gentleman in White-Tie Tuxedo",
-          "background": "transparent",
-          "vector": {
-            "vx": -128,
-            "vy": 26,
-            "scale": 0.02,
-            "rot": -1.1
-          },
-          "vertical": 12,
-          "pointerDepth": 30,
-          "zDepth": 80,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.08,
-          "popShift": {
-            "x": -14,
-            "y": -18
-          }
-        },
-        {
-          "index": 3,
-          "file": "layer_03.png",
-          "label": "Woman in Satin Evening Gown",
-          "background": "transparent",
-          "vector": {
-            "vx": 104,
-            "vy": 22,
-            "scale": 0.035,
-            "rot": 0.85
-          },
-          "vertical": 48,
-          "pointerDepth": 42,
-          "zDepth": 175,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.12,
-          "popShift": {
-            "x": 20,
-            "y": -12
-          }
-        },
-        {
-          "index": 4,
-          "file": "layer_04.png",
-          "label": "Fluted Column & Chandelier Edge",
-          "background": "transparent",
-          "vector": {
-            "vx": 156,
-            "vy": 58,
-            "scale": 0.065,
-            "rot": 1.4
-          },
-          "vertical": 98,
-          "pointerDepth": 58,
-          "zDepth": 270,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.14,
-          "popShift": {
-            "x": -8,
-            "y": -14
-          }
-        }
-      ],
-      "baseUrl": "./assets/nocturne",
-      "thumbUrl": "./assets/nocturne/thumb.jpg"
-    },
-    {
       "packId": "swing-time",
       "mode": "nb3_live",
       "displayName": "Swing Time (1936) - Ginger & Fred",
@@ -907,135 +1174,7 @@
       ],
       "baseUrl": "./assets/toast-of-new-york",
       "thumbUrl": "./assets/toast-of-new-york/thumb.jpg"
-    },
-    {
-      "packId": "indiscreet",
-      "mode": "nb3_live",
-      "displayName": "Indiscreet (1958) - Cary Grant & Ingrid Bergman",
-      "width": 1152,
-      "height": 864,
-      "aspectRatio": "4:3",
-      "originalFile": "original.jpg",
-      "normalMap": "normal_map.jpg",
-      "source": {
-        "file": "primary.jpg",
-        "path": "/mnt/shared/Documents/Antigravity/workspace/nb3-parallax-poc/assets/source/primary.jpg",
-        "title": "File:Grant Bergman Indiscreet Still.jpg",
-        "film": "Classic Hollywood Publicity Still",
-        "year": "1930s-1940s",
-        "cast": "Cary Grant",
-        "description": "Cary Grant &amp; Ingrid Bergman taken for film Indiscreet (1958). See also film still . No copyright notice.",
-        "license": "Public domain",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Grant_Bergman_Indiscreet_Still.jpg",
-        "width": 1496,
-        "height": 1204,
-        "mimeType": "image/jpeg",
-        "sizeBytes": 687410,
-        "aspectRatio": "5:4",
-        "score": 91.96
-      },
-      "model": "Antigravity Native Nano Banana (image-generator)",
-      "imageSize": "1152x864",
-      "titleSandwich": {
-        "eyebrow": "PUBLIC-DOMAIN STILL | 4:3",
-        "title": "INDISCREET",
-        "subtitle": "CARY GRANT & INGRID BERGMAN",
-        "year": "1958",
-        "afterLayerIndex": 1
-      },
-      "layers": [
-        {
-          "index": 0,
-          "file": "layer_00.jpg",
-          "label": "Drawing Room Background Plate (Inpainted)",
-          "background": "opaque",
-          "vector": {
-            "vx": -82,
-            "vy": -20,
-            "scale": -0.03,
-            "rot": -0.8
-          },
-          "vertical": -52,
-          "pointerDepth": 8,
-          "zDepth": -175,
-          "clipToFrame": true,
-          "popOut": false,
-          "popScale": -0.03,
-          "popShift": {
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "index": 1,
-          "file": "layer_01.png",
-          "label": "Cary Grant (White-Tie Tuxedo)",
-          "background": "transparent",
-          "vector": {
-            "vx": 56,
-            "vy": -28,
-            "scale": 0.0,
-            "rot": 0.5
-          },
-          "vertical": -16,
-          "pointerDepth": 18,
-          "zDepth": 80,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.075,
-          "popShift": {
-            "x": -16,
-            "y": -12
-          }
-        },
-        {
-          "index": 2,
-          "file": "layer_02.png",
-          "label": "Ingrid Bergman (Two-Tone Evening Gown)",
-          "background": "transparent",
-          "vector": {
-            "vx": -42,
-            "vy": 26,
-            "scale": 0.025,
-            "rot": -0.6
-          },
-          "vertical": 28,
-          "pointerDepth": 32,
-          "zDepth": 150,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.095,
-          "popShift": {
-            "x": 18,
-            "y": -10
-          }
-        },
-        {
-          "index": 3,
-          "file": "layer_03.png",
-          "label": "Foreground Plush Sofa Cushions",
-          "background": "transparent",
-          "vector": {
-            "vx": 124,
-            "vy": 44,
-            "scale": 0.055,
-            "rot": 1.2
-          },
-          "vertical": 76,
-          "pointerDepth": 50,
-          "zDepth": 245,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.1,
-          "popShift": {
-            "x": 16,
-            "y": 20
-          }
-        }
-      ],
-      "baseUrl": "./assets/indiscreet",
-      "thumbUrl": "./assets/indiscreet/thumb.jpg"
     }
   ],
-  "activeDefault": "the-stranger"
+  "activeDefault": "bedford-falls-christmas"
 }

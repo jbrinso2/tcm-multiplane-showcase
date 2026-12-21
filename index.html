@@ -70,9 +70,11 @@
         <div id="stageFrame" class="stage-frame mode-popout">
           <div id="windowBox" class="window-box">
             <div id="checkerBg" class="checker-bg hidden" aria-hidden="true"></div>
+            <canvas id="snowCanvasBg" class="snow-canvas snow-canvas-bg hidden" aria-hidden="true"></canvas>
             <div class="window-vignette" aria-hidden="true"></div>
           </div>
           <div id="popoutStage" class="popout-stage"></div>
+          <canvas id="snowCanvasFg" class="snow-canvas snow-canvas-fg hidden" aria-hidden="true"></canvas>
           <div id="stageLoader" class="stage-loader hidden" aria-hidden="true"><span>Decoding layers...</span></div>
 
           <img id="originalOverlay" class="original-overlay hidden" alt="Untouched source still for A/B lock verification" />
@@ -155,6 +157,10 @@
       <label class="toggle-row">
         <input id="chkGuides" type="checkbox" />
         <span>Show plane borders &amp; depth tags</span>
+      </label>
+      <label class="toggle-row hidden" id="snowToggleRow">
+        <input id="chkSnow" type="checkbox" checked />
+        <span>Multi-depth falling snow</span>
       </label>
     </div>
 

@@ -1,56 +1,47 @@
 {
   "packId": "indiscreet",
   "mode": "nb3_live",
-  "displayName": "Indiscreet (1958) - Cary Grant & Ingrid Bergman",
-  "width": 1152,
-  "height": 864,
+  "displayName": "Indiscreet (1958) - Drawing Room (Set-Peek)",
+  "width": 900,
+  "height": 674,
   "aspectRatio": "4:3",
   "originalFile": "original.jpg",
   "normalMap": "normal_map.jpg",
   "source": {
-    "file": "primary.jpg",
-    "path": "/mnt/shared/Documents/Antigravity/workspace/nb3-parallax-poc/assets/source/primary.jpg",
     "title": "File:Grant Bergman Indiscreet Still.jpg",
-    "film": "Classic Hollywood Publicity Still",
-    "year": "1930s-1940s",
-    "cast": "Cary Grant",
-    "description": "Cary Grant &amp; Ingrid Bergman taken for film Indiscreet (1958). See also film still . No copyright notice.",
-    "license": "Public domain",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Grant_Bergman_Indiscreet_Still.jpg",
-    "width": 1496,
-    "height": 1204,
-    "mimeType": "image/jpeg",
-    "sizeBytes": 687410,
-    "aspectRatio": "5:4",
-    "score": 91.96
+    "film": "Indiscreet",
+    "year": "1958",
+    "cast": "Cary Grant, Ingrid Bergman",
+    "license": "Public domain (AI set-peek outpaint)",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Grant_Bergman_Indiscreet_Still.jpg"
   },
   "model": "Antigravity Native Nano Banana (image-generator)",
   "imageSize": "1152x864",
   "titleSandwich": {
-    "eyebrow": "PUBLIC-DOMAIN STILL | 4:3",
+    "eyebrow": "PUBLIC-DOMAIN STILL | 4 PLANES + OVERSCAN",
     "title": "INDISCREET",
-    "subtitle": "CARY GRANT & INGRID BERGMAN",
+    "subtitle": "CARY GRANT & INGRID BERGMAN | SET-PEEK",
     "year": "1958",
-    "afterLayerIndex": 1
+    "afterLayerIndex": 0
   },
   "layers": [
     {
       "index": 0,
       "file": "layer_00.jpg",
-      "label": "Drawing Room Background Plate (Inpainted)",
+      "label": "Regency Drawing Room & Fireplace",
       "background": "opaque",
       "vector": {
-        "vx": -82,
-        "vy": -20,
+        "vx": -86,
+        "vy": -22,
         "scale": -0.03,
         "rot": -0.8
       },
-      "vertical": -52,
+      "vertical": -56,
       "pointerDepth": 8,
-      "zDepth": -175,
-      "clipToFrame": true,
+      "zDepth": -185,
       "popOut": false,
-      "popScale": -0.03,
+      "clipToFrame": true,
+      "popScale": 0.0,
       "popShift": {
         "x": 0,
         "y": 0
@@ -62,42 +53,42 @@
       "label": "Cary Grant (White-Tie Tuxedo)",
       "background": "transparent",
       "vector": {
-        "vx": 56,
-        "vy": -28,
+        "vx": 64,
+        "vy": -30,
         "scale": 0.0,
-        "rot": 0.5
+        "rot": 0.55
       },
-      "vertical": -16,
-      "pointerDepth": 18,
-      "zDepth": 80,
-      "clipToFrame": false,
+      "vertical": -18,
+      "pointerDepth": 26,
+      "zDepth": 85,
       "popOut": true,
+      "clipToFrame": false,
       "popScale": 0.075,
       "popShift": {
-        "x": -16,
-        "y": -12
+        "x": -18,
+        "y": -10
       }
     },
     {
       "index": 2,
       "file": "layer_02.png",
-      "label": "Ingrid Bergman (Two-Tone Evening Gown)",
+      "label": "Ingrid Bergman (Evening Gown)",
       "background": "transparent",
       "vector": {
-        "vx": -42,
-        "vy": 26,
+        "vx": -48,
+        "vy": 28,
         "scale": 0.025,
-        "rot": -0.6
+        "rot": -0.65
       },
-      "vertical": 28,
-      "pointerDepth": 32,
-      "zDepth": 150,
-      "clipToFrame": false,
+      "vertical": 30,
+      "pointerDepth": 38,
+      "zDepth": 155,
       "popOut": true,
+      "clipToFrame": false,
       "popScale": 0.095,
       "popShift": {
         "x": 18,
-        "y": -10
+        "y": -8
       }
     },
     {
@@ -106,23 +97,25 @@
       "label": "Foreground Plush Sofa Cushions",
       "background": "transparent",
       "vector": {
-        "vx": 124,
-        "vy": 44,
+        "vx": 132,
+        "vy": 46,
         "scale": 0.055,
-        "rot": 1.2
+        "rot": 1.25
       },
-      "vertical": 76,
-      "pointerDepth": 50,
+      "vertical": 82,
+      "pointerDepth": 54,
       "zDepth": 245,
-      "clipToFrame": false,
       "popOut": true,
-      "popScale": 0.1,
+      "clipToFrame": false,
+      "popScale": 0.12,
       "popShift": {
-        "x": 16,
-        "y": 20
+        "x": 12,
+        "y": 16
       }
     }
   ],
+  "overscan": 0.14,
+  "overscanImageSize": "1152x864",
   "baseUrl": "./assets/indiscreet",
   "thumbUrl": "./assets/indiscreet/thumb.jpg"
 }

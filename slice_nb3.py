@@ -1252,6 +1252,17 @@ def read_png_rgba_or_rgb(path: Path) -> tuple[int, int, int, bytes]:
     return w, h, color_type, raw
 
 
+def crop_viewfinder(arr: Any, overscan: float) -> Any:
+    """Crop an overscan image (H, W, C) to its inner 100% camera viewfinder."""
+    if overscan <= 0:
+        return arr
+    h, w = arr.shape[:2]
+    crop_frac = overscan / (1.0 + 2.0 * overscan)
+    dy = int(round(h * crop_frac))
+    dx = int(round(w * crop_frac))
+    return arr[dy : h - dy, dx : w - dx]
+
+
 def pack_native_layers(
     native_dir: Path,
     out_dir: Path,
@@ -1266,6 +1277,8 @@ def pack_native_layers(
     eyebrow_override: str | None = None,
     after_layer_override: int | None = None,
     use_stacked_as_original: bool = False,
+    overscan: float = 0.0,
+    weather: str | None = None,
 ) -> int:
     """Pack Antigravity native image-generator outputs into assets/nb3_live/ as RGBA PNGs + manifest."""
     import numpy as np
@@ -1330,7 +1343,7 @@ def pack_native_layers(
             }
         )
 
-    # Normal map processing
+    # Normal map processing (cropped to exact inner 100% viewfinder when overscan > 0)
     normal_file: str | None = None
     if normal_path and normal_path.exists():
         dst_norm = out_dir / "normal_map.png"
@@ -1339,9 +1352,12 @@ def pack_native_layers(
             if invert_normal_x:
                 nrgb = nrgb.copy()
                 nrgb[:, :, 0] = 255 - nrgb[:, :, 0]
+            if overscan > 0:
+                nrgb = np.ascontiguousarray(crop_viewfinder(nrgb, overscan))
+                nh, nw = nrgb.shape[:2]
             write_png_from_rgb_array(dst_norm, nrgb)
             print(
-                f"  Packed normal_map.png ({nw}x{nh}, RGB, invert_x={invert_normal_x})"
+                f"  Packed normal_map.png ({nw}x{nh}, RGB, invert_x={invert_normal_x}, overscan={overscan:.3f})"
             )
         else:
             shutil.copy2(normal_path, dst_norm)
@@ -1349,6 +1365,7 @@ def pack_native_layers(
         normal_file = "normal_map.png"
 
     # Also save a flattened stacked composite from the packed layers for exact 1:1 visual audit
+    view_w, view_h = width, height
     if saved_rgb_layers and saved_rgb_layers[0][0] is not None:
         comp = saved_rgb_layers[0][0].astype(np.float32)
         for fg_rgb, fg_a in saved_rgb_layers[1:]:
@@ -1357,8 +1374,17 @@ def pack_native_layers(
             af = (fg_a.astype(np.float32) / 255.0)[:, :, None]
             comp = fg_rgb.astype(np.float32) * af + comp * (1.0 - af)
         comp_u8 = np.clip(np.round(comp), 0, 255).astype(np.uint8)
-        write_png_from_rgb_array(out_dir / "stacked_check.png", comp_u8)
-        print(f"  Wrote stacked_check.png ({width}x{height}) for registration audit")
+        if overscan > 0:
+            write_png_from_rgb_array(out_dir / "stacked_check_overscan.png", comp_u8)
+            comp_inner = np.ascontiguousarray(crop_viewfinder(comp_u8, overscan))
+            view_h, view_w = comp_inner.shape[:2]
+            write_png_from_rgb_array(out_dir / "stacked_check.png", comp_inner)
+            print(
+                f"  Wrote stacked_check_overscan.png ({width}x{height}) and inner stacked_check.png ({view_w}x{view_h})"
+            )
+        else:
+            write_png_from_rgb_array(out_dir / "stacked_check.png", comp_u8)
+            print(f"  Wrote stacked_check.png ({width}x{height}) for registration audit")
 
     orig_name = "original.jpg"
     if use_stacked_as_original and (out_dir / "stacked_check.png").exists():
@@ -1368,7 +1394,7 @@ def pack_native_layers(
 
     source_meta = load_source_meta()
     src_info = resolve_title_for_file(source_path, source_meta)
-    aspect = nearest_aspect_ratio(width, height)
+    aspect = nearest_aspect_ratio(view_w, view_h)
     title_cfg = derive_title_sandwich(src_info, len(layers_meta))
     if title_override:
         title_cfg["title"] = title_override
@@ -1385,17 +1411,22 @@ def pack_native_layers(
         "packId": out_dir.name,
         "mode": "nb3_live",
         "displayName": display_name or f"NB3 Native: {src_info.get('title', source_path.name)}",
-        "width": width,
-        "height": height,
+        "width": view_w,
+        "height": view_h,
         "aspectRatio": aspect,
         "originalFile": orig_name,
         "normalMap": normal_file,
         "source": src_info,
         "model": "Antigravity Native Nano Banana (image-generator)",
-        "imageSize": f"{width}x{height}",
+        "imageSize": f"{width}x{height}" if overscan > 0 else f"{view_w}x{view_h}",
         "titleSandwich": title_cfg,
         "layers": layers_meta,
     }
+    if overscan > 0:
+        manifest["overscan"] = round(overscan, 4)
+        manifest["overscanImageSize"] = f"{width}x{height}"
+    if weather:
+        manifest["weather"] = weather
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -1491,6 +1522,18 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Set stacked_check.png as originalFile for exact aspect-matched A/B inspection.",
     )
+    parser.add_argument(
+        "--overscan",
+        type=float,
+        default=0.0,
+        help="Fractional overscan padding per side (e.g., 0.14 = 128%% virtual soundstage).",
+    )
+    parser.add_argument(
+        "--weather",
+        type=str,
+        default=None,
+        help="Optional atmospheric weather preset (e.g., 'snow').",
+    )
     args = parser.parse_args()
     args.layers = max(3, min(6, args.layers))
     return args
@@ -1526,6 +1569,8 @@ def main() -> int:
             eyebrow_override=args.eyebrow,
             after_layer_override=args.after_layer,
             use_stacked_as_original=args.use_stacked_original,
+            overscan=max(0.0, min(0.35, args.overscan)),
+            weather=args.weather,
         )
     if args.dry_run:
         return print_dry_run(

@@ -1,0 +1,144 @@
+{
+  "packId": "bedford-falls-christmas",
+  "mode": "nb3_live",
+  "displayName": "Bedford Falls (1946) - Christmas Eve Snow",
+  "width": 1050,
+  "height": 590,
+  "aspectRatio": "16:9",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "Bedford Falls Main Street (1946 Homage)",
+    "film": "Christmas Eve Snowstorm Study",
+    "year": "1946",
+    "cast": "Original 1946 holiday homage",
+    "license": "AI-generated homage",
+    "pageUrl": null
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1344x756",
+  "titleSandwich": {
+    "eyebrow": "CAPRA HOLIDAY NOIR | 5 PLANES + SNOW",
+    "title": "BEDFORD FALLS",
+    "subtitle": "CHRISTMAS EVE 1946 | SNOW & SET-PEEK",
+    "year": "1946",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Snowy Main Street & Bijou Marquee",
+      "background": "opaque",
+      "vector": {
+        "vx": -98,
+        "vy": -24,
+        "scale": -0.035,
+        "rot": -0.75
+      },
+      "vertical": -66,
+      "pointerDepth": 8,
+      "zDepth": -195,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.0,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "1940s Sedan, Lamps & Garlands",
+      "background": "transparent",
+      "vector": {
+        "vx": 68,
+        "vy": -38,
+        "scale": -0.01,
+        "rot": 0.5
+      },
+      "vertical": -30,
+      "pointerDepth": 18,
+      "zDepth": -75,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.015,
+      "popShift": {
+        "x": -8,
+        "y": -2
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Joyful Man in Overcoat & Fedora",
+      "background": "transparent",
+      "vector": {
+        "vx": -128,
+        "vy": 26,
+        "scale": 0.02,
+        "rot": -1.1
+      },
+      "vertical": 12,
+      "pointerDepth": 36,
+      "zDepth": 95,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.09,
+      "popShift": {
+        "x": 4,
+        "y": -12
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Ornate Streetlamp & Pine Wreath",
+      "background": "transparent",
+      "vector": {
+        "vx": 104,
+        "vy": 22,
+        "scale": 0.035,
+        "rot": 0.85
+      },
+      "vertical": 48,
+      "pointerDepth": 48,
+      "zDepth": 195,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.12,
+      "popShift": {
+        "x": 22,
+        "y": -10
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.png",
+      "label": "Snow-Laden Pine Boughs & Icicles",
+      "background": "transparent",
+      "vector": {
+        "vx": 156,
+        "vy": 58,
+        "scale": 0.065,
+        "rot": 1.4
+      },
+      "vertical": 98,
+      "pointerDepth": 58,
+      "zDepth": 265,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.14,
+      "popShift": {
+        "x": -20,
+        "y": -10
+      }
+    }
+  ],
+  "overscan": 0.14,
+  "overscanImageSize": "1344x756",
+  "weather": "snow",
+  "baseUrl": "./assets/bedford-falls-christmas",
+  "thumbUrl": "./assets/bedford-falls-christmas/thumb.jpg"
+}

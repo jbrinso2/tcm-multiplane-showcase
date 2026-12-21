@@ -26,14 +26,15 @@ ASSETS_DIR = BASE_DIR / "assets"
 DIST_DIR = BASE_DIR / "dist"
 
 SCENE_MAP: list[tuple[str, str]] = [
+    ("scene_09_bedford_falls_snow", "bedford-falls-christmas"),
+    ("scene_01_noir_hd", "nocturne"),
+    ("nb3_live", "indiscreet"),
     ("scene_07_stranger_clock", "the-stranger"),
     ("scene_06_kane_xanadu", "citizen-kane"),
     ("scene_05_rebecca", "rebecca"),
     ("scene_08_double_indemnity", "double-indemnity"),
-    ("scene_01_noir_hd", "nocturne"),
     ("scene_03_swing_time", "swing-time"),
     ("scene_02_toast_of_ny", "toast-of-new-york"),
-    ("nb3_live", "indiscreet"),
 ]
 
 # libturbojpeg subsampling constants
@@ -348,8 +349,8 @@ def build_dist() -> int:
     )
     (DIST_DIR / "_headers").write_text(headers_txt, encoding="utf-8")
 
-    # Build 1200x630 OpenGraph preview card from The Stranger (native 16:9 hero still)
-    hero_stack_path = ASSETS_DIR / "scene_07_stranger_clock" / "stacked_check.png"
+    # Build 1200x630 OpenGraph preview card from Bedford Falls Christmas Eve Snow (native 16:9 hero still)
+    hero_stack_path = ASSETS_DIR / "scene_09_bedford_falls_snow" / "stacked_check.png"
     _, _, _, hero_rgb = decode_png(hero_stack_path)
     og_rgb = center_crop_to_aspect(hero_rgb, 1200, 630)
     og_bytes = encode_jpeg_rgb(og_rgb, quality=90, subsamp=TJSAMP_420)

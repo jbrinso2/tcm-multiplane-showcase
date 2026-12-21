@@ -366,6 +366,25 @@ body.hud-collapsed .scene-perspective { padding-right: 0; }
   pointer-events: none;
 }
 
+.plane-wrap.has-overscan {
+  inset: auto;
+  left: calc(var(--ov, 0%) * -1);
+  top: calc(var(--ov, 0%) * -1);
+  width: calc(100% + var(--ov, 0%) * 2);
+  height: calc(100% + var(--ov, 0%) * 2);
+}
+
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow-canvas-bg { z-index: 3; }
+.snow-canvas-fg { z-index: 42; }
+
 .plane-wrap.layer-hidden { opacity: 0; }
 
 .plane-wrap.deck-card {

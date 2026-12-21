@@ -28,6 +28,7 @@
     wheelDetentUntil: 0,
     wasLocked: false,
     showGuides: false,
+    snowEnabled: true,
     titleVisible: true,
     titleAfterLayer: 1,
     titleHeadline: "",
@@ -69,6 +70,8 @@
     stageLoader: document.getElementById("stageLoader"),
     shareToast: document.getElementById("shareToast"),
     checkerBg: document.getElementById("checkerBg"),
+    snowCanvasBg: document.getElementById("snowCanvasBg"),
+    snowCanvasFg: document.getElementById("snowCanvasFg"),
     originalOverlay: document.getElementById("originalOverlay"),
     noirCanvas: document.getElementById("noirCanvas"),
     filmstrip: document.getElementById("filmstrip"),
@@ -100,6 +103,8 @@
     spreadRange: document.getElementById("spreadRange"),
     spreadVal: document.getElementById("spreadVal"),
     chkGuides: document.getElementById("chkGuides"),
+    snowToggleRow: document.getElementById("snowToggleRow"),
+    chkSnow: document.getElementById("chkSnow"),
     chkTitleVisible: document.getElementById("chkTitleVisible"),
     titleHeadlineInput: document.getElementById("titleHeadlineInput"),
     titleCreditInput: document.getElementById("titleCreditInput"),
@@ -121,6 +126,96 @@
   let titleMainEl = null;
   let titleSubEl = null;
   let noirRenderer = null;
+  let snowEngine = null;
+
+  function createSnowEngine(bgCanvas, fgCanvas) {
+    if (!bgCanvas || !fgCanvas) return null;
+    const bgCtx = bgCanvas.getContext("2d");
+    const fgCtx = fgCanvas.getContext("2d");
+    if (!bgCtx || !fgCtx) return null;
+
+    function makePool(count, minR, maxR, minV, maxV, minA, maxA) {
+      const arr = [];
+      for (let i = 0; i < count; i++) {
+        arr.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: minR + Math.random() * (maxR - minR),
+          vy: minV + Math.random() * (maxV - minV),
+          swayAmp: 0.008 + Math.random() * 0.018,
+          swayFreq: 0.45 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          alpha: minA + Math.random() * (maxA - minA),
+        });
+      }
+      return arr;
+    }
+
+    const bgFlakes = makePool(95, 0.9, 2.1, 18, 42, 0.28, 0.62);
+    const fgFlakes = makePool(48, 2.2, 4.6, 48, 98, 0.45, 0.85);
+    let clock = 0;
+
+    function drawLayer(canvas, ctx, flakes, dt, pxShift, pyShift, warm, isFg) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(1, canvas.clientWidth || 640);
+      const ch = Math.max(1, canvas.clientHeight || 360);
+      const rw = Math.round(cw * dpr);
+      const rh = Math.round(ch * dpr);
+      if (canvas.width !== rw || canvas.height !== rh) {
+        canvas.width = rw;
+        canvas.height = rh;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      const rgb = warm ? "255, 244, 224" : "240, 244, 250";
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += (f.vy * dt) / ch;
+        if (f.y > 1.06) {
+          f.y = -0.05;
+          f.x = Math.random();
+        }
+        const sway = Math.sin(clock * f.swayFreq + f.phase) * f.swayAmp;
+        let sx = (f.x + sway) * cw + pxShift;
+        let sy = f.y * ch + pyShift;
+        sx = ((sx % cw) + cw) % cw;
+        sy = ((sy % ch) + ch) % ch;
+
+        if (isFg) {
+          const grad = ctx.createRadialGradient(sx, sy, f.r * 0.12, sx, sy, f.r);
+          grad.addColorStop(0, `rgba(${rgb}, ${f.alpha.toFixed(2)})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${rgb}, ${f.alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    return {
+      stepAndRender(dt, ptrX, ptrY, tVal, warm) {
+        clock += dt;
+        drawLayer(bgCanvas, bgCtx, bgFlakes, dt, -ptrX * 14 - tVal * 8, ptrY * 10, warm, false);
+        drawLayer(fgCanvas, fgCtx, fgFlakes, dt, ptrX * 42 + tVal * 28, -ptrY * 22, warm, true);
+      },
+    };
+  }
+
+  function updateWeatherVisibility() {
+    const isSnow = Boolean(state.activePack && state.activePack.weather === "snow");
+    const show = isSnow && state.snowEnabled && !state.showOriginalAB;
+    if (els.snowToggleRow) els.snowToggleRow.classList.toggle("hidden", !isSnow);
+    if (els.snowCanvasBg) els.snowCanvasBg.classList.toggle("hidden", !show);
+    if (els.snowCanvasFg) els.snowCanvasFg.classList.toggle("hidden", !show);
+    if (els.chkSnow) els.chkSnow.checked = state.snowEnabled;
+  }
 
   function clamp(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
@@ -334,6 +429,7 @@
     planeWraps = [];
     layerImgs = [];
 
+    const ov = Number(pack.overscan) || 0;
     const layers = pack.layers || [];
     const maxSlot = Math.max(0, layers.length - 1);
     state.titleAfterLayer = clamp(state.titleAfterLayer, 0, maxSlot);
@@ -348,6 +444,10 @@
       const isPop = layerIsPopOut(layer, idx);
       const wrap = document.createElement("div");
       wrap.className = "plane-wrap" + (isPop ? " is-popout-layer" : " is-window-layer");
+      if (ov > 0) {
+        wrap.classList.add("has-overscan");
+        wrap.style.setProperty("--ov", `${(ov * 100).toFixed(2)}%`);
+      }
       const tag = document.createElement("span");
       tag.className = "plane-tag";
       const shortLbl = (layer.label || `Layer ${idx}`).split("(")[0].trim().slice(0, 24);
@@ -402,9 +502,14 @@
       t.className = "film-chip-title";
       t.textContent = (p.titleSandwich && p.titleSandwich.title) || p.displayName || p.packId;
       const popCount = (p.layers || []).filter((l, i) => layerIsPopOut(l, i)).length;
+      const tags = [];
+      if (p.weather === "snow") tags.push("SNOW");
+      if ((Number(p.overscan) || 0) > 0) tags.push("SET-PEEK");
       const sub = document.createElement("span");
       sub.className = "film-chip-sub";
-      sub.textContent = `${p.aspectRatio || ""} | ${popCount} POP-OUT`;
+      sub.textContent = tags.length
+        ? `${p.aspectRatio || ""} | ${tags.join(" + ")}`
+        : `${p.aspectRatio || ""} | ${popCount} POP-OUT`;
       meta.append(t, sub);
       btn.appendChild(meta);
       btn.addEventListener("click", () => {
@@ -543,10 +648,19 @@
 
     const isLive = pack.mode === "nb3_live";
     const popCount = (pack.layers || []).filter((l, i) => layerIsPopOut(l, i)).length;
-    els.packModeBadge.textContent = isLive ? `${pack.aspectRatio || "HD"} | ${popCount} POP-OUT` : "DEMO";
+    const hasOv = (Number(pack.overscan) || 0) > 0;
+    const hasSnow = pack.weather === "snow";
+    const badgeTags = [];
+    if (hasSnow) badgeTags.push("SNOW");
+    if (hasOv) badgeTags.push("SET-PEEK");
+    els.packModeBadge.textContent = isLive
+      ? badgeTags.length
+        ? `${pack.aspectRatio || "HD"} | ${badgeTags.join(" + ")}`
+        : `${pack.aspectRatio || "HD"} | ${popCount} POP-OUT`
+      : "DEMO";
     els.packModeBadge.classList.toggle("live", isLive);
     els.packNote.textContent = isLive
-      ? `${pack.imageSize || ""} native RGBA layers (${popCount} frame-breaking hero planes) + 3D normals.`
+      ? `${pack.imageSize || ""} native RGBA layers (${popCount} frame-breaking${hasOv ? ", 128% set-peek overscan" : ""}) + 3D normals.`
       : "Offline Art Deco diorama for testing frame-breaking locks.";
     const src = pack.source || {};
     els.captionText.textContent = `${pack.displayName || src.title || ""} | ${src.license || ""}`;
@@ -555,6 +669,8 @@
     mountLayerStack(pack);
     renderLayerInspector(pack);
     renderFilmstrip();
+    if (!snowEngine) snowEngine = createSnowEngine(els.snowCanvasBg, els.snowCanvasFg);
+    updateWeatherVisibility();
 
     if (!noirRenderer) noirRenderer = createNoirRenderer(els.noirCanvas);
     const decodePromise = waitForLayerDecode(layerImgs);
@@ -668,6 +784,7 @@
     if (els.btnSheetOriginalAB) els.btnSheetOriginalAB.classList.toggle("active", state.showOriginalAB);
     els.originalOverlay.classList.toggle("hidden", !state.showOriginalAB);
     updateNoirVisibility();
+    updateWeatherVisibility();
   }
 
   async function handleShare() {
@@ -777,13 +894,27 @@
     const locked = absT === 0;
     const prevLocked = state.wasLocked;
     const lockFactor = smoothstep(0.0, 0.22, absT);
+    const ov = Number(pack.overscan) || 0;
     const scaleK = clamp(state.frameW / 920, 0.42, 1.05);
-    const maxNonDeckX = state.frameW * 0.20;
-    const maxNonDeckY = state.frameH * 0.14;
+    const maxNonDeckX = state.frameW * (ov > 0 ? 0.24 : 0.20);
+    const maxNonDeckY = state.frameH * (ov > 0 ? 0.18 : 0.14);
     state.wasLocked = locked;
 
     if (locked && !prevLocked && state.interacted && !state.autoSweep) {
       triggerHaptic(8);
+    }
+
+    if (ov > 0) {
+      if (locked) {
+        els.popoutStage.style.clipPath = "inset(0px)";
+      } else if (absT > 0.34) {
+        els.popoutStage.style.clipPath = "none";
+      } else {
+        const pad = Math.round(ov * Math.max(state.frameW, state.frameH) * smoothstep(0.0, 0.34, absT) * 1.45);
+        els.popoutStage.style.clipPath = `inset(${-pad}px)`;
+      }
+    } else {
+      els.popoutStage.style.clipPath = "";
     }
 
     els.stageFrame.classList.toggle("locked", locked);
@@ -879,16 +1010,25 @@
         ty = clamp(ty, -maxNonDeckY, maxNonDeckY);
       }
 
-      // Edge-gap guard: keep clipped background plate (L0) covering 100% of .window-box
+      // Edge-gap guard: real overscan scenes counter-glide naturally at sc=1; non-overscan overscales safely
       if (idx === 0 && !isDeck) {
-        tx = clamp(tx, -state.frameW * 0.032, state.frameW * 0.032);
-        ty = clamp(ty, -state.frameH * 0.028, state.frameH * 0.028);
-        const minBgScale =
-          1 +
-          (Math.abs(tx) * 2.25) / Math.max(1, state.frameW) +
-          (Math.abs(ty) * 2.25) / Math.max(1, state.frameH);
-        sc = Math.max(minBgScale, 1 + Math.max(0, popScale) * absT);
-        rot = 0;
+        if (ov > 0) {
+          const maxBgX = state.frameW * ov * 0.82;
+          const maxBgY = state.frameH * ov * 0.82;
+          tx = clamp(tx - state.pointerX * state.frameW * ov * 0.48 * lockFactor, -maxBgX, maxBgX);
+          ty = clamp(ty + state.pointerY * state.frameH * ov * 0.42 * lockFactor, -maxBgY, maxBgY);
+          sc = 1;
+          rot = 0;
+        } else {
+          tx = clamp(tx, -state.frameW * 0.032, state.frameW * 0.032);
+          ty = clamp(ty, -state.frameH * 0.028, state.frameH * 0.028);
+          const minBgScale =
+            1 +
+            (Math.abs(tx) * 2.25) / Math.max(1, state.frameW) +
+            (Math.abs(ty) * 2.25) / Math.max(1, state.frameH);
+          sc = Math.max(minBgScale, 1 + Math.max(0, popScale) * absT);
+          rot = 0;
+        }
       }
 
       wrap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
@@ -951,6 +1091,9 @@
     state.pointerY += state.velPtrY * dt;
 
     applyTransforms();
+    if (snowEngine && state.activePack && state.activePack.weather === "snow" && state.snowEnabled && !state.showOriginalAB) {
+      snowEngine.stepAndRender(dt, state.pointerX, state.pointerY, state.currentT, state.noirEnabled);
+    }
     requestAnimationFrame(tick);
   }
 
@@ -1211,6 +1354,12 @@
       els.spreadVal.textContent = `${state.spread.toFixed(2)}x`;
     });
     els.chkGuides.addEventListener("change", () => { state.showGuides = els.chkGuides.checked; });
+    if (els.chkSnow) {
+      els.chkSnow.addEventListener("change", () => {
+        state.snowEnabled = els.chkSnow.checked;
+        updateWeatherVisibility();
+      });
+    }
     els.chkTitleVisible.addEventListener("change", () => { state.titleVisible = els.chkTitleVisible.checked; applyLayerVisibility(); });
     els.titleHeadlineInput.addEventListener("input", () => { state.titleHeadline = els.titleHeadlineInput.value; syncTitleText(); });
     els.titleCreditInput.addEventListener("input", () => { state.titleCredit = els.titleCreditInput.value; syncTitleText(); });
