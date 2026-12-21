@@ -1,0 +1,141 @@
+{
+  "packId": "citizen-kane",
+  "mode": "nb3_live",
+  "displayName": "Citizen Kane (1941) - Xanadu Great Hall",
+  "width": 1152,
+  "height": 864,
+  "aspectRatio": "4:3",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "File:Citizen-Kane-Alland-Stewart.jpg",
+    "film": "Citizen Kane",
+    "year": "1941",
+    "cast": "William Alland, Paul Stewart (Dir. Orson Welles, DP Gregg Toland)",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Citizen-Kane-Alland-Stewart.jpg"
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1152x864",
+  "titleSandwich": {
+    "eyebrow": "GREGG TOLAND DEEP FOCUS | 5 PLANES",
+    "title": "CITIZEN KANE",
+    "subtitle": "ORSON WELLES & GREGG TOLAND",
+    "year": "1941",
+    "afterLayerIndex": 2
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Xanadu Great Hall & Grand Staircase",
+      "background": "opaque",
+      "vector": {
+        "vx": -98,
+        "vy": -24,
+        "scale": -0.035,
+        "rot": -0.75
+      },
+      "vertical": -66,
+      "pointerDepth": 6,
+      "zDepth": -195,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.0,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Photographer & Bronze Lion Plinth",
+      "background": "transparent",
+      "vector": {
+        "vx": 68,
+        "vy": -38,
+        "scale": -0.01,
+        "rot": 0.5
+      },
+      "vertical": -30,
+      "pointerDepth": 14,
+      "zDepth": -80,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.01,
+      "popShift": {
+        "x": -4,
+        "y": -4
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Appraisers & Giant Tilted Painting",
+      "background": "transparent",
+      "vector": {
+        "vx": -128,
+        "vy": 26,
+        "scale": 0.02,
+        "rot": -1.1
+      },
+      "vertical": 12,
+      "pointerDepth": 24,
+      "zDepth": 20,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.025,
+      "popShift": {
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Sculptures, Urns & Antique Harp",
+      "background": "transparent",
+      "vector": {
+        "vx": 104,
+        "vy": 22,
+        "scale": 0.035,
+        "rot": 0.85
+      },
+      "vertical": 48,
+      "pointerDepth": 42,
+      "zDepth": 165,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.1,
+      "popShift": {
+        "x": 24,
+        "y": 8
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.png",
+      "label": "Thompson & Raymond (Foreground)",
+      "background": "transparent",
+      "vector": {
+        "vx": 156,
+        "vy": 58,
+        "scale": 0.065,
+        "rot": 1.4
+      },
+      "vertical": 98,
+      "pointerDepth": 58,
+      "zDepth": 265,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.14,
+      "popShift": {
+        "x": -28,
+        "y": -14
+      }
+    }
+  ],
+  "baseUrl": "./assets/citizen-kane",
+  "thumbUrl": "./assets/citizen-kane/thumb.jpg"
+}

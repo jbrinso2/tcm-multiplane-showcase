@@ -1,0 +1,119 @@
+{
+  "packId": "double-indemnity",
+  "mode": "nb3_live",
+  "displayName": "Double Indemnity (1944) - Venetian Blind Noir",
+  "width": 1152,
+  "height": 864,
+  "aspectRatio": "4:3",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "File:Double-Indemnity-LIFE-1944-2.jpg",
+    "film": "Double Indemnity",
+    "year": "1944",
+    "cast": "Fred MacMurray, Barbara Stanwyck (Dir. Billy Wilder, DP John Seitz)",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Double-Indemnity-LIFE-1944-2.jpg"
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1152x864",
+  "titleSandwich": {
+    "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES",
+    "title": "DOUBLE INDEMNITY",
+    "subtitle": "BILLY WILDER | MACMURRAY & STANWYCK",
+    "year": "1944",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Shadowed Parlor & Venetian Blinds",
+      "background": "opaque",
+      "vector": {
+        "vx": -86,
+        "vy": -22,
+        "scale": -0.03,
+        "rot": -0.8
+      },
+      "vertical": -56,
+      "pointerDepth": 6,
+      "zDepth": -185,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.0,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Secretary Desk, Lamp & Chairs",
+      "background": "transparent",
+      "vector": {
+        "vx": 64,
+        "vy": -30,
+        "scale": 0.0,
+        "rot": 0.55
+      },
+      "vertical": -18,
+      "pointerDepth": 18,
+      "zDepth": -55,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.015,
+      "popShift": {
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Barbara Stanwyck (Wingback Chair)",
+      "background": "transparent",
+      "vector": {
+        "vx": -48,
+        "vy": 28,
+        "scale": 0.025,
+        "rot": -0.65
+      },
+      "vertical": 30,
+      "pointerDepth": 38,
+      "zDepth": 145,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.11,
+      "popShift": {
+        "x": 22,
+        "y": -8
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Fred MacMurray (Foreground Profile)",
+      "background": "transparent",
+      "vector": {
+        "vx": 132,
+        "vy": 46,
+        "scale": 0.055,
+        "rot": 1.25
+      },
+      "vertical": 82,
+      "pointerDepth": 56,
+      "zDepth": 260,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.15,
+      "popShift": {
+        "x": -28,
+        "y": 12
+      }
+    }
+  ],
+  "baseUrl": "./assets/double-indemnity",
+  "thumbUrl": "./assets/double-indemnity/thumb.jpg"
+}

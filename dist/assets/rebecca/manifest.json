@@ -1,0 +1,141 @@
+{
+  "packId": "rebecca",
+  "mode": "nb3_live",
+  "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby",
+  "width": 1152,
+  "height": 864,
+  "aspectRatio": "4:3",
+  "originalFile": "original.jpg",
+  "normalMap": "normal_map.jpg",
+  "source": {
+    "title": "File:Rebecca-Olivier-Bates-Fontaine.jpg",
+    "film": "Rebecca",
+    "year": "1940",
+    "cast": "Laurence Olivier, Florence Bates, Joan Fontaine (Dir. Alfred Hitchcock)",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rebecca-Olivier-Bates-Fontaine.jpg"
+  },
+  "model": "Antigravity Native Nano Banana (image-generator)",
+  "imageSize": "1152x864",
+  "titleSandwich": {
+    "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES",
+    "title": "REBECCA",
+    "subtitle": "ALFRED HITCHCOCK | OLIVIER & FONTAINE",
+    "year": "1940",
+    "afterLayerIndex": 1
+  },
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.jpg",
+      "label": "Monte Carlo Grand Lobby Plate",
+      "background": "opaque",
+      "vector": {
+        "vx": -98,
+        "vy": -24,
+        "scale": -0.035,
+        "rot": -0.75
+      },
+      "vertical": -66,
+      "pointerDepth": 6,
+      "zDepth": -185,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.0,
+      "popShift": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.png",
+      "label": "Fluted Marble Column & Urn",
+      "background": "transparent",
+      "vector": {
+        "vx": 68,
+        "vy": -38,
+        "scale": -0.01,
+        "rot": 0.5
+      },
+      "vertical": -30,
+      "pointerDepth": 18,
+      "zDepth": -60,
+      "popOut": false,
+      "clipToFrame": true,
+      "popScale": 0.015,
+      "popShift": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.png",
+      "label": "Laurence Olivier (Maxim de Winter)",
+      "background": "transparent",
+      "vector": {
+        "vx": -128,
+        "vy": 26,
+        "scale": 0.02,
+        "rot": -1.1
+      },
+      "vertical": 12,
+      "pointerDepth": 32,
+      "zDepth": 85,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.08,
+      "popShift": {
+        "x": -18,
+        "y": -12
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.png",
+      "label": "Mrs. Van Hopper & Joan Fontaine",
+      "background": "transparent",
+      "vector": {
+        "vx": 104,
+        "vy": 22,
+        "scale": 0.035,
+        "rot": 0.85
+      },
+      "vertical": 48,
+      "pointerDepth": 44,
+      "zDepth": 175,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.11,
+      "popShift": {
+        "x": 18,
+        "y": -8
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.png",
+      "label": "Gilded Tea Table & Armchair",
+      "background": "transparent",
+      "vector": {
+        "vx": 156,
+        "vy": 58,
+        "scale": 0.065,
+        "rot": 1.4
+      },
+      "vertical": 98,
+      "pointerDepth": 56,
+      "zDepth": 255,
+      "popOut": true,
+      "clipToFrame": false,
+      "popScale": 0.14,
+      "popShift": {
+        "x": -24,
+        "y": 18
+      }
+    }
+  ],
+  "baseUrl": "./assets/rebecca",
+  "thumbUrl": "./assets/rebecca/thumb.jpg"
+}

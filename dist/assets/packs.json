@@ -1,6 +1,526 @@
 {
   "packs": [
     {
+      "packId": "the-stranger",
+      "mode": "nb3_live",
+      "displayName": "The Stranger (1946) - Gothic Clock Tower",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": "16:9",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "File:Franz Kindler (The Stranger).jpg",
+        "film": "The Stranger",
+        "year": "1946",
+        "cast": "Orson Welles (Dir. Orson Welles)",
+        "license": "Public domain",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Franz_Kindler_(The_Stranger).jpg"
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1344x756",
+      "titleSandwich": {
+        "eyebrow": "EXPRESSIONIST NOIR | 16:9 SCULPTURAL DEPTH",
+        "title": "THE STRANGER",
+        "subtitle": "ORSON WELLES | GOTHIC CLOCK TOWER",
+        "year": "1946",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Backlit Gothic Clock Dial",
+          "background": "opaque",
+          "vector": {
+            "vx": -86,
+            "vy": -22,
+            "scale": -0.03,
+            "rot": -0.8
+          },
+          "vertical": -56,
+          "pointerDepth": 6,
+          "zDepth": -185,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Central Clock Hub & Bezel",
+          "background": "transparent",
+          "vector": {
+            "vx": 64,
+            "vy": -30,
+            "scale": 0.0,
+            "rot": 0.55
+          },
+          "vertical": -18,
+          "pointerDepth": 18,
+          "zDepth": -45,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.02,
+          "popShift": {
+            "x": 0,
+            "y": 4
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Orson Welles (Franz Kindler)",
+          "background": "transparent",
+          "vector": {
+            "vx": -48,
+            "vy": 28,
+            "scale": 0.025,
+            "rot": -0.65
+          },
+          "vertical": 30,
+          "pointerDepth": 36,
+          "zDepth": 125,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.1,
+          "popShift": {
+            "x": -14,
+            "y": -12
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Winged Bronze Demon Automaton",
+          "background": "transparent",
+          "vector": {
+            "vx": 132,
+            "vy": 46,
+            "scale": 0.055,
+            "rot": 1.25
+          },
+          "vertical": 82,
+          "pointerDepth": 58,
+          "zDepth": 265,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.15,
+          "popShift": {
+            "x": 28,
+            "y": -14
+          }
+        }
+      ],
+      "baseUrl": "./assets/the-stranger",
+      "thumbUrl": "./assets/the-stranger/thumb.jpg"
+    },
+    {
+      "packId": "citizen-kane",
+      "mode": "nb3_live",
+      "displayName": "Citizen Kane (1941) - Xanadu Great Hall",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "File:Citizen-Kane-Alland-Stewart.jpg",
+        "film": "Citizen Kane",
+        "year": "1941",
+        "cast": "William Alland, Paul Stewart (Dir. Orson Welles, DP Gregg Toland)",
+        "license": "Public domain",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Citizen-Kane-Alland-Stewart.jpg"
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1152x864",
+      "titleSandwich": {
+        "eyebrow": "GREGG TOLAND DEEP FOCUS | 5 PLANES",
+        "title": "CITIZEN KANE",
+        "subtitle": "ORSON WELLES & GREGG TOLAND",
+        "year": "1941",
+        "afterLayerIndex": 2
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Xanadu Great Hall & Grand Staircase",
+          "background": "opaque",
+          "vector": {
+            "vx": -98,
+            "vy": -24,
+            "scale": -0.035,
+            "rot": -0.75
+          },
+          "vertical": -66,
+          "pointerDepth": 6,
+          "zDepth": -195,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Photographer & Bronze Lion Plinth",
+          "background": "transparent",
+          "vector": {
+            "vx": 68,
+            "vy": -38,
+            "scale": -0.01,
+            "rot": 0.5
+          },
+          "vertical": -30,
+          "pointerDepth": 14,
+          "zDepth": -80,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.01,
+          "popShift": {
+            "x": -4,
+            "y": -4
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Appraisers & Giant Tilted Painting",
+          "background": "transparent",
+          "vector": {
+            "vx": -128,
+            "vy": 26,
+            "scale": 0.02,
+            "rot": -1.1
+          },
+          "vertical": 12,
+          "pointerDepth": 24,
+          "zDepth": 20,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.025,
+          "popShift": {
+            "x": 6,
+            "y": 0
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Sculptures, Urns & Antique Harp",
+          "background": "transparent",
+          "vector": {
+            "vx": 104,
+            "vy": 22,
+            "scale": 0.035,
+            "rot": 0.85
+          },
+          "vertical": 48,
+          "pointerDepth": 42,
+          "zDepth": 165,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.1,
+          "popShift": {
+            "x": 24,
+            "y": 8
+          }
+        },
+        {
+          "index": 4,
+          "file": "layer_04.png",
+          "label": "Thompson & Raymond (Foreground)",
+          "background": "transparent",
+          "vector": {
+            "vx": 156,
+            "vy": 58,
+            "scale": 0.065,
+            "rot": 1.4
+          },
+          "vertical": 98,
+          "pointerDepth": 58,
+          "zDepth": 265,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.14,
+          "popShift": {
+            "x": -28,
+            "y": -14
+          }
+        }
+      ],
+      "baseUrl": "./assets/citizen-kane",
+      "thumbUrl": "./assets/citizen-kane/thumb.jpg"
+    },
+    {
+      "packId": "rebecca",
+      "mode": "nb3_live",
+      "displayName": "Rebecca (1940) - Hitchcock Deep-Space Lobby",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "File:Rebecca-Olivier-Bates-Fontaine.jpg",
+        "film": "Rebecca",
+        "year": "1940",
+        "cast": "Laurence Olivier, Florence Bates, Joan Fontaine (Dir. Alfred Hitchcock)",
+        "license": "Public domain",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Rebecca-Olivier-Bates-Fontaine.jpg"
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1152x864",
+      "titleSandwich": {
+        "eyebrow": "HITCHCOCK DEEP-SPACE BLOCKING | 5 PLANES",
+        "title": "REBECCA",
+        "subtitle": "ALFRED HITCHCOCK | OLIVIER & FONTAINE",
+        "year": "1940",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Monte Carlo Grand Lobby Plate",
+          "background": "opaque",
+          "vector": {
+            "vx": -98,
+            "vy": -24,
+            "scale": -0.035,
+            "rot": -0.75
+          },
+          "vertical": -66,
+          "pointerDepth": 6,
+          "zDepth": -185,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Fluted Marble Column & Urn",
+          "background": "transparent",
+          "vector": {
+            "vx": 68,
+            "vy": -38,
+            "scale": -0.01,
+            "rot": 0.5
+          },
+          "vertical": -30,
+          "pointerDepth": 18,
+          "zDepth": -60,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.015,
+          "popShift": {
+            "x": 8,
+            "y": 0
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Laurence Olivier (Maxim de Winter)",
+          "background": "transparent",
+          "vector": {
+            "vx": -128,
+            "vy": 26,
+            "scale": 0.02,
+            "rot": -1.1
+          },
+          "vertical": 12,
+          "pointerDepth": 32,
+          "zDepth": 85,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.08,
+          "popShift": {
+            "x": -18,
+            "y": -12
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Mrs. Van Hopper & Joan Fontaine",
+          "background": "transparent",
+          "vector": {
+            "vx": 104,
+            "vy": 22,
+            "scale": 0.035,
+            "rot": 0.85
+          },
+          "vertical": 48,
+          "pointerDepth": 44,
+          "zDepth": 175,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.11,
+          "popShift": {
+            "x": 18,
+            "y": -8
+          }
+        },
+        {
+          "index": 4,
+          "file": "layer_04.png",
+          "label": "Gilded Tea Table & Armchair",
+          "background": "transparent",
+          "vector": {
+            "vx": 156,
+            "vy": 58,
+            "scale": 0.065,
+            "rot": 1.4
+          },
+          "vertical": 98,
+          "pointerDepth": 56,
+          "zDepth": 255,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.14,
+          "popShift": {
+            "x": -24,
+            "y": 18
+          }
+        }
+      ],
+      "baseUrl": "./assets/rebecca",
+      "thumbUrl": "./assets/rebecca/thumb.jpg"
+    },
+    {
+      "packId": "double-indemnity",
+      "mode": "nb3_live",
+      "displayName": "Double Indemnity (1944) - Venetian Blind Noir",
+      "width": 1152,
+      "height": 864,
+      "aspectRatio": "4:3",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "File:Double-Indemnity-LIFE-1944-2.jpg",
+        "film": "Double Indemnity",
+        "year": "1944",
+        "cast": "Fred MacMurray, Barbara Stanwyck (Dir. Billy Wilder, DP John Seitz)",
+        "license": "Public domain",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Double-Indemnity-LIFE-1944-2.jpg"
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "1152x864",
+      "titleSandwich": {
+        "eyebrow": "JOHN SEITZ VENETIAN NOIR | 4 PLANES",
+        "title": "DOUBLE INDEMNITY",
+        "subtitle": "BILLY WILDER | MACMURRAY & STANWYCK",
+        "year": "1944",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Shadowed Parlor & Venetian Blinds",
+          "background": "opaque",
+          "vector": {
+            "vx": -86,
+            "vy": -22,
+            "scale": -0.03,
+            "rot": -0.8
+          },
+          "vertical": -56,
+          "pointerDepth": 6,
+          "zDepth": -185,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.0,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Secretary Desk, Lamp & Chairs",
+          "background": "transparent",
+          "vector": {
+            "vx": 64,
+            "vy": -30,
+            "scale": 0.0,
+            "rot": 0.55
+          },
+          "vertical": -18,
+          "pointerDepth": 18,
+          "zDepth": -55,
+          "popOut": false,
+          "clipToFrame": true,
+          "popScale": 0.015,
+          "popShift": {
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Barbara Stanwyck (Wingback Chair)",
+          "background": "transparent",
+          "vector": {
+            "vx": -48,
+            "vy": 28,
+            "scale": 0.025,
+            "rot": -0.65
+          },
+          "vertical": 30,
+          "pointerDepth": 38,
+          "zDepth": 145,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.11,
+          "popShift": {
+            "x": 22,
+            "y": -8
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Fred MacMurray (Foreground Profile)",
+          "background": "transparent",
+          "vector": {
+            "vx": 132,
+            "vy": 46,
+            "scale": 0.055,
+            "rot": 1.25
+          },
+          "vertical": 82,
+          "pointerDepth": 56,
+          "zDepth": 260,
+          "popOut": true,
+          "clipToFrame": false,
+          "popScale": 0.15,
+          "popShift": {
+            "x": -28,
+            "y": 12
+          }
+        }
+      ],
+      "baseUrl": "./assets/double-indemnity",
+      "thumbUrl": "./assets/double-indemnity/thumb.jpg"
+    },
+    {
       "packId": "nocturne",
       "mode": "nb3_live",
       "displayName": "Noir Penthouse Staircase (16:9 HD)",
@@ -142,6 +662,125 @@
       "thumbUrl": "./assets/nocturne/thumb.jpg"
     },
     {
+      "packId": "swing-time",
+      "mode": "nb3_live",
+      "displayName": "Swing Time (1936) - Ginger & Fred",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "originalFile": "original.jpg",
+      "normalMap": "normal_map.jpg",
+      "source": {
+        "title": "ginger_rogers.jpg",
+        "film": "Ginger Rogers",
+        "year": "Classic Era",
+        "cast": "Archival still",
+        "license": "User-supplied",
+        "pageUrl": null
+      },
+      "model": "Antigravity Native Nano Banana (image-generator)",
+      "imageSize": "864x1152",
+      "titleSandwich": {
+        "eyebrow": "RKO PUBLIC-DOMAIN STILL | 3:4",
+        "title": "SWING TIME",
+        "subtitle": "GINGER ROGERS & FRED ASTAIRE",
+        "year": "1936",
+        "afterLayerIndex": 1
+      },
+      "layers": [
+        {
+          "index": 0,
+          "file": "layer_00.jpg",
+          "label": "Ballroom Curtains & Glossy Floor Plate",
+          "background": "opaque",
+          "vector": {
+            "vx": -86,
+            "vy": -22,
+            "scale": -0.03,
+            "rot": -0.8
+          },
+          "vertical": -56,
+          "pointerDepth": 8,
+          "zDepth": -175,
+          "clipToFrame": true,
+          "popOut": false,
+          "popScale": -0.03,
+          "popShift": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "index": 1,
+          "file": "layer_01.png",
+          "label": "Art Deco Pillar & Floor Border Stripe",
+          "background": "transparent",
+          "vector": {
+            "vx": 64,
+            "vy": -30,
+            "scale": 0.0,
+            "rot": 0.55
+          },
+          "vertical": -18,
+          "pointerDepth": 20,
+          "zDepth": -55,
+          "clipToFrame": true,
+          "popOut": false,
+          "popScale": 0.01,
+          "popShift": {
+            "x": 6,
+            "y": 4
+          }
+        },
+        {
+          "index": 2,
+          "file": "layer_02.png",
+          "label": "Fred Astaire (Mid-Leap Tuxedo)",
+          "background": "transparent",
+          "vector": {
+            "vx": -48,
+            "vy": 28,
+            "scale": 0.025,
+            "rot": -0.65
+          },
+          "vertical": 30,
+          "pointerDepth": 34,
+          "zDepth": 110,
+          "clipToFrame": false,
+          "popOut": true,
+          "popScale": 0.1,
+          "popShift": {
+            "x": 28,
+            "y": -18
+          }
+        },
+        {
+          "index": 3,
+          "file": "layer_03.png",
+          "label": "Ginger Rogers (Ruffled Satin Gown)",
+          "background": "transparent",
+          "vector": {
+            "vx": 132,
+            "vy": 46,
+            "scale": 0.055,
+            "rot": 1.25
+          },
+          "vertical": 82,
+          "pointerDepth": 52,
+          "zDepth": 235,
+          "clipToFrame": false,
+          "popOut": true,
+          "popScale": 0.14,
+          "popShift": {
+            "x": -28,
+            "y": -16
+          }
+        }
+      ],
+      "baseUrl": "./assets/swing-time",
+      "thumbUrl": "./assets/swing-time/thumb.jpg"
+    },
+    {
       "packId": "toast-of-new-york",
       "mode": "nb3_live",
       "displayName": "The Toast of New York (1937)",
@@ -268,125 +907,6 @@
       ],
       "baseUrl": "./assets/toast-of-new-york",
       "thumbUrl": "./assets/toast-of-new-york/thumb.jpg"
-    },
-    {
-      "packId": "swing-time",
-      "mode": "nb3_live",
-      "displayName": "Swing Time (1936) - Ginger & Fred",
-      "width": 864,
-      "height": 1152,
-      "aspectRatio": "3:4",
-      "originalFile": "original.jpg",
-      "normalMap": "normal_map.jpg",
-      "source": {
-        "title": "ginger_rogers.jpg",
-        "film": "Ginger Rogers",
-        "year": "Classic Era",
-        "cast": "Archival still",
-        "license": "User-supplied",
-        "pageUrl": null
-      },
-      "model": "Antigravity Native Nano Banana (image-generator)",
-      "imageSize": "864x1152",
-      "titleSandwich": {
-        "eyebrow": "RKO PUBLIC-DOMAIN STILL | 3:4",
-        "title": "SWING TIME",
-        "subtitle": "GINGER ROGERS & FRED ASTAIRE",
-        "year": "1936",
-        "afterLayerIndex": 1
-      },
-      "layers": [
-        {
-          "index": 0,
-          "file": "layer_00.jpg",
-          "label": "Ballroom Curtains & Glossy Floor Plate",
-          "background": "opaque",
-          "vector": {
-            "vx": -86,
-            "vy": -22,
-            "scale": -0.03,
-            "rot": -0.8
-          },
-          "vertical": -56,
-          "pointerDepth": 8,
-          "zDepth": -175,
-          "clipToFrame": true,
-          "popOut": false,
-          "popScale": -0.03,
-          "popShift": {
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "index": 1,
-          "file": "layer_01.png",
-          "label": "Art Deco Pillar & Floor Border Stripe",
-          "background": "transparent",
-          "vector": {
-            "vx": 64,
-            "vy": -30,
-            "scale": 0.0,
-            "rot": 0.55
-          },
-          "vertical": -18,
-          "pointerDepth": 20,
-          "zDepth": -55,
-          "clipToFrame": true,
-          "popOut": false,
-          "popScale": 0.01,
-          "popShift": {
-            "x": 6,
-            "y": 4
-          }
-        },
-        {
-          "index": 2,
-          "file": "layer_02.png",
-          "label": "Fred Astaire (Mid-Leap Tuxedo)",
-          "background": "transparent",
-          "vector": {
-            "vx": -48,
-            "vy": 28,
-            "scale": 0.025,
-            "rot": -0.65
-          },
-          "vertical": 30,
-          "pointerDepth": 34,
-          "zDepth": 110,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.1,
-          "popShift": {
-            "x": 28,
-            "y": -18
-          }
-        },
-        {
-          "index": 3,
-          "file": "layer_03.png",
-          "label": "Ginger Rogers (Ruffled Satin Gown)",
-          "background": "transparent",
-          "vector": {
-            "vx": 132,
-            "vy": 46,
-            "scale": 0.055,
-            "rot": 1.25
-          },
-          "vertical": 82,
-          "pointerDepth": 52,
-          "zDepth": 235,
-          "clipToFrame": false,
-          "popOut": true,
-          "popScale": 0.14,
-          "popShift": {
-            "x": -28,
-            "y": -16
-          }
-        }
-      ],
-      "baseUrl": "./assets/swing-time",
-      "thumbUrl": "./assets/swing-time/thumb.jpg"
     },
     {
       "packId": "indiscreet",
@@ -517,5 +1037,5 @@
       "thumbUrl": "./assets/indiscreet/thumb.jpg"
     }
   ],
-  "activeDefault": "nocturne"
+  "activeDefault": "the-stranger"
 }
