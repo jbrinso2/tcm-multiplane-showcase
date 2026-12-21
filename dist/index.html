@@ -19,40 +19,39 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="hud-collapsed">
-  <header class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-title">NB3 Pop-Out Showcase</span>
-      <span id="packModeBadge" class="mode-badge">LOADING</span>
-    </div>
-    <div class="topbar-actions">
-      <button id="btnSpotlightQuick" class="btn btn-ghost" type="button" title="Toggle adaptive Noir Spotlight (L)">
-        Spotlight
-      </button>
-      <button id="btnAutoSweep" class="btn btn-ghost" type="button" title="Hands-free cinema breathing sweep">
-        Auto-Sweep
-      </button>
-      <button id="btnOriginalAB" class="btn btn-ghost" type="button" title="Compare against untouched source still (A)">
-        A/B
-      </button>
-      <button id="btnSnapLock" class="btn btn-ghost" type="button" title="Toggle exact 1:1 lock vs Pop-Out (Space)">
-        Lock 1:1
-      </button>
-      <button id="btnShare" class="btn btn-ghost" type="button" title="Copy shareable deep link to current scene and mode">
-        Share
-      </button>
-      <button id="btnToggleHud" class="btn btn-brass" type="button" aria-expanded="false" aria-controls="hudPanel" title="Toggle Studio HUD (H)">
-        Controls
-      </button>
-    </div>
-  </header>
-  <div id="shareToast" class="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">NB3 Pop-Out Showcase</span>
+        <span id="packModeBadge" class="mode-badge">LOADING</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnSpotlightQuick" class="btn btn-ghost" type="button" title="Toggle adaptive Noir Spotlight (L)">
+          Spotlight
+        </button>
+        <button id="btnAutoSweep" class="btn btn-ghost" type="button" title="Hands-free cinema breathing sweep">
+          Auto-Sweep
+        </button>
+        <button id="btnOriginalAB" class="btn btn-ghost" type="button" title="Compare against untouched source still (A)">
+          A/B
+        </button>
+        <button id="btnSnapLock" class="btn btn-ghost" type="button" title="Toggle exact 1:1 lock vs Pop-Out (Space)">
+          Lock 1:1
+        </button>
+        <button id="btnShare" class="btn btn-ghost" type="button" title="Copy shareable deep link to current scene and mode">
+          Share
+        </button>
+        <button id="btnToggleHud" class="btn btn-brass" type="button" aria-expanded="false" aria-controls="hudPanel" title="Toggle Studio HUD (H)">
+          Controls
+        </button>
+      </div>
+    </header>
 
-  <main id="scrollTrack" class="scroll-track">
-    <section id="stageViewport" class="stage-viewport" aria-label="Interactive frame-breaking multiplane stage">
+    <main id="stageViewport" class="stage-viewport" aria-label="Interactive frame-breaking multiplane stage">
       <div id="stageBackdropLabel" class="stage-backdrop-label" aria-hidden="true">
-        <span>CLICK TO TOGGLE LOCK / POP-OUT</span>
-        <span>SCROLL OR DRAG TO EXPLODE | 1-4 MODES | L SPOTLIGHT | H CONTROLS</span>
+        <span>WHEEL OR DRAG TO SEPARATE</span>
+        <span>CLICK OR SPACE TO LOCK 1:1 | ARROWS FINE-TUNE | L SPOTLIGHT | H CONTROLS</span>
       </div>
 
       <div id="scenePerspective" class="scene-perspective">
@@ -75,14 +74,16 @@
           </div>
         </div>
       </div>
+    </main>
 
+    <footer class="dock-shell">
       <nav id="filmstrip" class="filmstrip" aria-label="Scene switcher"></nav>
 
       <div class="bottom-strip">
-        <div class="lock-pill" id="lockPill">
+        <button type="button" class="lock-pill" id="lockPill" title="Click to toggle 1:1 Lock vs Pop-Out">
           <span class="lock-indicator" id="lockIndicator"></span>
           <span id="lockText" class="mono">0.00 | LOCKED 1:1</span>
-        </div>
+        </button>
 
         <div class="mode-strip" role="group" aria-label="Motion preset">
           <button type="button" class="mini-mode active" data-preset="popout">Pop-Out 3D</button>
@@ -91,17 +92,24 @@
           <button type="button" class="mini-mode" data-preset="vertical">Vertical</button>
         </div>
 
-        <div class="scrubber-wrap">
-          <span class="zero-notch" aria-hidden="true"></span>
-          <input id="tScrubber" type="range" min="-1" max="1" step="0.005" value="0.62" aria-label="Normalized parallax offset" />
+        <div class="scrubber-group">
+          <button type="button" id="btnStepBack" class="nudge-btn" title="Step separation back (Left Arrow)" aria-label="Step separation back">-</button>
+          <div class="scrubber-wrap">
+            <span class="zero-notch" aria-hidden="true"></span>
+            <input id="tScrubber" type="range" min="-1" max="1" step="0.005" value="0.58" aria-label="Normalized parallax offset" />
+          </div>
+          <button type="button" id="btnZeroAlign" class="nudge-btn nudge-zero" title="Snap to exact 0.00 Lock (0)" aria-label="Snap to exact 0.00 Lock">0</button>
+          <button type="button" id="btnStepFwd" class="nudge-btn" title="Step separation forward (Right Arrow)" aria-label="Step separation forward">+</button>
         </div>
 
         <div class="source-caption" id="sourceCaption">
           <span id="captionText">Loading pack...</span>
         </div>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
+
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
   <aside id="hudPanel" class="hud-panel collapsed" aria-label="Studio Controls HUD">
     <div class="hud-header">
@@ -119,8 +127,8 @@
       <span class="hud-label">Depth &amp; Plane Guides</span>
       <label class="slider-row">
         <span>Spread</span>
-        <input id="spreadRange" type="range" min="0.25" max="2.2" step="0.05" value="1.15" />
-        <span id="spreadVal" class="mono">1.15x</span>
+        <input id="spreadRange" type="range" min="0.30" max="1.80" step="0.05" value="1.00" />
+        <span id="spreadVal" class="mono">1.00x</span>
       </label>
       <label class="toggle-row">
         <input id="chkGuides" type="checkbox" />

@@ -1,14 +1,16 @@
 (() => {
   "use strict";
 
-  const POP_DEFAULT_T = 0.62;
-  const MAGNET_RADIUS = 0.085;
+  const POP_DEFAULT_T = 0.58;
+  const MAGNET_RADIUS = 0.075;
+  const WHEEL_DETENT_RADIUS = 0.048;
+  const WHEEL_DETENT_MS = 220;
 
   const state = {
     packs: [],
     activePack: null,
     preset: "popout",
-    spread: 1.15,
+    spread: 1.0,
     targetT: POP_DEFAULT_T,
     currentT: POP_DEFAULT_T,
     velT: 0,
@@ -21,6 +23,10 @@
     autoSweep: false,
     sweepPhase: 0.55,
     lastFrameTime: 0,
+    frameW: 800,
+    frameH: 450,
+    wheelDetentUntil: 0,
+    wasLocked: false,
     showGuides: false,
     titleVisible: true,
     titleAfterLayer: 1,
@@ -45,7 +51,6 @@
   };
 
   const els = {
-    scrollTrack: document.getElementById("scrollTrack"),
     stageViewport: document.getElementById("stageViewport"),
     stageBackdropLabel: document.getElementById("stageBackdropLabel"),
     stageFrame: document.getElementById("stageFrame"),
@@ -60,6 +65,9 @@
     packModeBadge: document.getElementById("packModeBadge"),
     lockPill: document.getElementById("lockPill"),
     lockText: document.getElementById("lockText"),
+    btnStepBack: document.getElementById("btnStepBack"),
+    btnZeroAlign: document.getElementById("btnZeroAlign"),
+    btnStepFwd: document.getElementById("btnStepFwd"),
     tScrubber: document.getElementById("tScrubber"),
     captionText: document.getElementById("captionText"),
     btnSpotlightQuick: document.getElementById("btnSpotlightQuick"),
@@ -101,10 +109,15 @@
     return Math.max(lo, Math.min(hi, v));
   }
 
-  function smoothDeadzone(t, dz = 0.024) {
+  function smoothDeadzone(t, dz = 0.022) {
     const a = Math.abs(t);
     if (a <= dz) return 0;
     return Math.sign(t) * ((a - dz) / (1 - dz));
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / Math.max(1e-6, edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
   }
 
   function layerIsPopOut(layer, idx) {
@@ -501,8 +514,8 @@
 
     const w = Number(pack.width) || 1280;
     const h = Number(pack.height) || 720;
-    els.stageFrame.style.aspectRatio = `${w} / ${h}`;
     els.stageFrame.classList.toggle("is-portrait", h > w);
+    fitStageFrame();
 
     const isLive = pack.mode === "nb3_live";
     const popCount = (pack.layers || []).filter((l, i) => layerIsPopOut(l, i)).length;
@@ -549,17 +562,48 @@
     if (!skipUrlSync) syncUrlState();
   }
 
-  function scrollToNormalizedT(t) {
-    const maxScroll = Math.max(1, els.scrollTrack.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: clamp((t + 1) * 0.5, 0, 1) * maxScroll, behavior: "auto" });
+  function fitStageFrame() {
+    if (!els.stageViewport || !els.stageFrame) return;
+    const hudOpen = !document.body.classList.contains("hud-collapsed") && window.innerWidth > 980;
+    const availW = Math.max(240, els.stageViewport.clientWidth - (hudOpen ? 312 : 0));
+    const availH = Math.max(200, els.stageViewport.clientHeight);
+    const padX = Math.max(24, availW * 0.095);
+    const padY = Math.max(20, availH * 0.095);
+    const safeW = Math.max(200, availW - padX * 2);
+    const safeH = Math.max(160, availH - padY * 2);
+
+    const pack = state.activePack;
+    const ar = pack ? (Number(pack.width) || 1280) / (Number(pack.height) || 720) : 16 / 9;
+
+    let frameW = safeW;
+    let frameH = frameW / ar;
+    if (frameH > safeH) {
+      frameH = safeH;
+      frameW = frameH * ar;
+    }
+
+    state.frameW = Math.max(160, Math.round(frameW));
+    state.frameH = Math.max(120, Math.round(frameH));
+    els.stageFrame.style.width = `${state.frameW}px`;
+    els.stageFrame.style.height = `${state.frameH}px`;
+    applyTransforms();
   }
 
-  function updateTargetFromScroll() {
-    if (state.isScrubbing || state.isDragging || state.autoSweep) return;
-    const maxScroll = Math.max(1, els.scrollTrack.scrollHeight - window.innerHeight);
-    const ratio = clamp(window.scrollY / maxScroll, 0, 1);
-    const val = ratio * 2 - 1;
-    state.targetT = Math.abs(val) < MAGNET_RADIUS * 0.5 ? 0 : val;
+  function stepTargetT(delta) {
+    markInteracted();
+    toggleAutoSweep(false);
+    const next = clamp(state.targetT + delta, -1, 1);
+    const crossedZero =
+      Math.abs(state.targetT) > 0.015 &&
+      Math.sign(next) !== 0 &&
+      Math.sign(next) !== Math.sign(state.targetT);
+    state.targetT = crossedZero || Math.abs(next) < 0.04 ? 0 : next;
+  }
+
+  function toggleLockState() {
+    markInteracted();
+    toggleAutoSweep(false);
+    state.targetT = Math.abs(state.targetT) < 0.08 ? POP_DEFAULT_T : 0;
   }
 
   function setPreset(presetName, skipUrlSync = false) {
@@ -597,6 +641,7 @@
     document.body.classList.toggle("hud-collapsed", collapsed);
     els.btnToggleHud.setAttribute("aria-expanded", String(!collapsed));
     els.btnToggleHud.classList.toggle("active", !collapsed);
+    fitStageFrame();
   }
 
   function applyTransforms() {
@@ -605,15 +650,22 @@
     const layers = pack.layers || [];
     const isPopMode = state.preset === "popout";
     const isDeck = state.preset === "deck";
-    const t = smoothDeadzone(state.currentT, 0.024);
+    const t = smoothDeadzone(state.currentT, 0.022);
     const absT = Math.abs(t);
     const locked = absT === 0;
+    const lockFactor = smoothstep(0.0, 0.22, absT);
+    const scaleK = clamp(state.frameW / 920, 0.42, 1.05);
+    const maxNonDeckX = state.frameW * 0.20;
+    const maxNonDeckY = state.frameH * 0.14;
+    state.wasLocked = locked;
 
     els.stageFrame.classList.toggle("locked", locked);
     els.stageFrame.classList.toggle("mode-popout", isPopMode);
     els.stageFrame.classList.toggle("deck-exploded", isDeck && !locked);
     els.windowBox.classList.toggle("allow-overflow", isDeck && !locked);
     els.lockPill.classList.toggle("locked", locked);
+    els.btnSnapLock.classList.toggle("active", locked);
+    els.btnSnapLock.textContent = locked ? "Pop-Out" : "Lock 1:1";
 
     if (locked) {
       els.lockText.textContent = "0.00 | LOCKED 1:1";
@@ -626,23 +678,25 @@
     }
 
     if (!state.isScrubbing) {
-      els.tScrubber.value = String(clamp(state.currentT, -1, 1).toFixed(3));
+      els.tScrubber.value = String(clamp(locked ? 0 : state.currentT, -1, 1).toFixed(3));
     }
 
-    if (isDeck && !locked) {
-      const rotY = (-24 * t + state.pointerX * 6) * Math.min(1.2, state.spread);
-      const rotX = (10 * absT - state.pointerY * 4) * Math.min(1.2, state.spread);
+    if (locked) {
+      els.stageFrame.style.transform = "none";
+    } else if (isDeck) {
+      const rotY = (-22 * t + state.pointerX * 5.5 * lockFactor) * Math.min(1.15, state.spread);
+      const rotX = (9 * absT - state.pointerY * 3.8 * lockFactor) * Math.min(1.15, state.spread);
       els.stageFrame.style.transform = `scale(${(1 - 0.12 * absT).toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
     } else if (isPopMode) {
-      const rotY = state.pointerX * (5.2 + 7.5 * absT) - t * 6.5;
-      const rotX = -state.pointerY * (4.0 + 4.8 * absT) + absT * 3.8;
+      const rotY = (state.pointerX * (4.6 + 6.8 * absT) - t * 5.5) * lockFactor;
+      const rotX = (-state.pointerY * (3.6 + 4.2 * absT) + absT * 3.2) * lockFactor;
       els.stageFrame.style.transform = `scale(${(1 - 0.04 * absT).toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
     } else {
-      els.stageFrame.style.transform = `rotateX(${(-state.pointerY * 2.4).toFixed(2)}deg) rotateY(${(state.pointerX * 3.2).toFixed(2)}deg)`;
+      els.stageFrame.style.transform = `rotateX(${(-state.pointerY * 2.2 * lockFactor).toFixed(2)}deg) rotateY(${(state.pointerX * 2.8 * lockFactor).toFixed(2)}deg)`;
     }
 
-    const shX = state.noirEnabled ? -state.pointerX * 26 : -state.pointerX * 12;
-    const shY = state.noirEnabled ? state.pointerY * 20 + 12 : 18;
+    const shX = state.noirEnabled ? -state.pointerX * 24 : -state.pointerX * 11;
+    const shY = state.noirEnabled ? state.pointerY * 18 + 10 : 16;
 
     layers.forEach((layer, idx) => {
       const wrap = planeWraps[idx];
@@ -651,61 +705,87 @@
       const vec = layer.vector || { vx: 0, vy: 0, scale: 0, rot: 0 };
       const isPop = layerIsPopOut(layer, idx);
       const zBase = typeof layer.zDepth === "number" ? layer.zDepth : -180 + idx * 125;
-      const popScale = typeof layer.popScale === "number" ? layer.popScale : isPop ? 0.1 : -0.02;
+      const popScale = typeof layer.popScale === "number" ? layer.popScale : isPop ? 0.1 : 0;
       const popShift = layer.popShift || { x: 0, y: 0 };
       const ptrDepth = typeof layer.pointerDepth === "number" ? layer.pointerDepth : idx * 12;
 
-      let tx = 0, ty = 0, tz = 0, sc = 1, rot = 0;
-      if (isPopMode) {
-        const livePtrMul = 0.28 + 0.72 * absT;
-        tx = popShift.x * t * state.spread + state.pointerX * ptrDepth * 0.45 * livePtrMul;
-        ty = popShift.y * t * state.spread - state.pointerY * ptrDepth * 0.36 * livePtrMul;
-        tz = zBase * absT * state.spread * 0.85;
-        sc = 1 + popScale * absT * state.spread;
-        rot = isPop ? (vec.rot || 0) * 0.4 * t * state.spread : 0;
-      } else if (isDeck) {
-        tz = zBase * absT * state.spread;
-        tx = (vec.vx || 0) * 0.42 * t * state.spread;
-        ty = (vec.vy || 0) * 0.32 * t * state.spread;
-        sc = 1 + (isPop ? popScale * 0.35 * absT : 0);
-      } else if (state.preset === "opposing") {
-        tx = (vec.vx || 0) * t * state.spread;
-        ty = (vec.vy || 0) * t * state.spread;
-        sc = 1 + (isPop ? popScale * 0.5 : vec.scale || 0) * absT * state.spread;
-        rot = (vec.rot || 0) * t * state.spread;
-      } else {
-        ty = (layer.vertical || 0) * t * state.spread;
-        sc = 1 + (vec.scale || 0) * 0.5 * absT * state.spread;
+      wrap.classList.toggle("deck-card", state.showGuides && !locked && (isDeck || isPopMode || state.preset === "opposing"));
+
+      if (locked) {
+        wrap.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
+        img.style.filter = state.noirEnabled && idx > 0
+          ? `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px 20px rgba(0,0,0,0.68))`
+          : "";
+        return;
       }
 
-      wrap.classList.toggle("deck-card", state.showGuides && !locked && (isDeck || isPopMode || state.preset === "opposing"));
-      if (locked && !isPopMode) {
-        wrap.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
-        img.style.filter = state.noirEnabled && idx > 0 ? `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px 24px rgba(0,0,0,0.75))` : "";
+      let tx = 0, ty = 0, tz = 0, sc = 1, rot = 0;
+      if (isPopMode) {
+        tx = (popShift.x * t * state.spread + state.pointerX * ptrDepth * 0.42 * lockFactor) * scaleK;
+        ty = (popShift.y * t * state.spread - state.pointerY * ptrDepth * 0.34 * lockFactor) * scaleK;
+        tz = zBase * absT * state.spread * 0.78 * scaleK;
+        sc = 1 + popScale * absT * state.spread * 0.92;
+        rot = isPop ? (vec.rot || 0) * 0.38 * t * state.spread : 0;
+      } else if (isDeck) {
+        tz = zBase * absT * state.spread * scaleK;
+        tx = (vec.vx || 0) * 0.42 * t * state.spread * scaleK;
+        ty = (vec.vy || 0) * 0.32 * t * state.spread * scaleK;
+        sc = 1 + (isPop ? popScale * 0.35 * absT : 0);
+      } else if (state.preset === "opposing") {
+        tx = (vec.vx || 0) * t * state.spread * scaleK;
+        ty = (vec.vy || 0) * t * state.spread * scaleK;
+        sc = 1 + (isPop ? popScale * 0.48 : Math.max(0, vec.scale || 0)) * absT * state.spread;
+        rot = (vec.rot || 0) * t * state.spread;
       } else {
-        wrap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-        const blur = isPop && !locked ? 34 : 22;
-        const alpha = isPop && !locked ? 0.78 : state.noirEnabled ? 0.7 : 0.42;
-        img.style.filter = idx > 0 && (!locked || state.noirEnabled) ? `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px ${blur}px rgba(0,0,0,${alpha}))` : "";
+        ty = (layer.vertical || 0) * t * state.spread * scaleK;
+        sc = 1 + Math.max(0, vec.scale || 0) * 0.5 * absT * state.spread;
       }
+
+      if (!isDeck) {
+        tx = clamp(tx, -maxNonDeckX, maxNonDeckX);
+        ty = clamp(ty, -maxNonDeckY, maxNonDeckY);
+      }
+
+      // Edge-gap guard: keep clipped background plate (L0) covering 100% of .window-box
+      if (idx === 0 && !isDeck) {
+        tx = clamp(tx, -state.frameW * 0.032, state.frameW * 0.032);
+        ty = clamp(ty, -state.frameH * 0.028, state.frameH * 0.028);
+        const minBgScale =
+          1 +
+          (Math.abs(tx) * 2.25) / Math.max(1, state.frameW) +
+          (Math.abs(ty) * 2.25) / Math.max(1, state.frameH);
+        sc = Math.max(minBgScale, 1 + Math.max(0, popScale) * absT);
+        rot = 0;
+      }
+
+      wrap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+      const blur = isPop ? 32 : 20;
+      const baseAlpha = isPop ? 0.72 : state.noirEnabled ? 0.68 : 0.38;
+      const alpha = (baseAlpha * (state.noirEnabled ? 1 : lockFactor)).toFixed(3);
+      img.style.filter = idx > 0
+        ? `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px ${blur}px rgba(0,0,0,${alpha}))`
+        : "";
     });
 
     if (titleNode) {
       titleNode.classList.toggle("deck-card", state.showGuides && !locked);
-      if (locked && !isPopMode) {
+      if (locked) {
         titleNode.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
       } else if (isPopMode) {
-        titleNode.style.transform = `translate3d(${(-18 * t * state.spread - state.pointerX * 12).toFixed(2)}px, ${(-10 * absT + state.pointerY * 8).toFixed(2)}px, ${((48 * absT + 12) * state.spread).toFixed(2)}px) scale(${(1 + 0.04 * absT).toFixed(4)})`;
+        const tx = clamp((-18 * t * state.spread - state.pointerX * 11 * lockFactor) * scaleK, -maxNonDeckX, maxNonDeckX);
+        const ty = clamp((-10 * absT + state.pointerY * 8 * lockFactor) * scaleK, -maxNonDeckY, maxNonDeckY);
+        const tz = (44 * absT + 10) * state.spread * scaleK;
+        titleNode.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) scale(${(1 + 0.035 * absT).toFixed(4)})`;
       } else if (isDeck) {
         const afterL = layers[state.titleAfterLayer];
         const nextL = layers[Math.min(layers.length - 1, state.titleAfterLayer + 1)];
         const zA = afterL && typeof afterL.zDepth === "number" ? afterL.zDepth : -60;
         const zB = nextL && typeof nextL.zDepth === "number" ? nextL.zDepth : 80;
-        titleNode.style.transform = `translate3d(${(-16 * t * state.spread).toFixed(2)}px, -10px, ${(((zA + zB) * 0.5 + 14) * absT * state.spread).toFixed(2)}px)`;
+        titleNode.style.transform = `translate3d(${(-16 * t * state.spread * scaleK).toFixed(2)}px, ${(-10 * scaleK).toFixed(2)}px, ${(((zA + zB) * 0.5 + 14) * absT * state.spread * scaleK).toFixed(2)}px)`;
       } else if (state.preset === "opposing") {
-        titleNode.style.transform = `translate3d(${((state.titleAfterLayer % 2 === 0 ? 18 : -18) * t * state.spread).toFixed(2)}px, ${(-24 * t * state.spread).toFixed(2)}px, 0px)`;
+        titleNode.style.transform = `translate3d(${((state.titleAfterLayer % 2 === 0 ? 18 : -18) * t * state.spread * scaleK).toFixed(2)}px, ${(-22 * t * state.spread * scaleK).toFixed(2)}px, 0px)`;
       } else {
-        titleNode.style.transform = `translate3d(0px, ${(-38 * t * state.spread).toFixed(2)}px, 0px)`;
+        titleNode.style.transform = `translate3d(0px, ${(-34 * t * state.spread * scaleK).toFixed(2)}px, 0px)`;
       }
     }
 
@@ -741,9 +821,53 @@
     requestAnimationFrame(tick);
   }
 
+  function handleWheel(e) {
+    if (e.target && e.target.closest && e.target.closest(".hud-panel, .filmstrip")) return;
+    e.preventDefault();
+    markInteracted();
+    toggleAutoSweep(false);
+
+    let dy = e.deltaY;
+    let dx = e.deltaX;
+    if (e.deltaMode === 1) {
+      dy *= 28;
+      dx *= 28;
+    } else if (e.deltaMode === 2) {
+      dy *= 320;
+      dx *= 320;
+    }
+    const rawDelta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+    const clampedDelta = clamp(rawDelta, -120, 120);
+    const step = clampedDelta / 560;
+    if (Math.abs(step) < 0.0005) return;
+
+    const now = performance.now();
+    if (now < state.wheelDetentUntil && Math.abs(step) < 0.09) {
+      state.targetT = 0;
+      return;
+    }
+
+    const next = clamp(state.targetT + step, -1, 1);
+    const crossedZero =
+      Math.abs(state.targetT) > 0.015 &&
+      Math.sign(next) !== 0 &&
+      Math.sign(next) !== Math.sign(state.targetT);
+    if (crossedZero || Math.abs(next) < WHEEL_DETENT_RADIUS) {
+      state.targetT = 0;
+      state.wheelDetentUntil = now + WHEEL_DETENT_MS;
+    } else {
+      state.targetT = next;
+    }
+  }
+
   function bindEvents() {
-    window.addEventListener("scroll", updateTargetFromScroll, { passive: true });
-    window.addEventListener("resize", applyTransforms);
+    window.addEventListener("resize", fitStageFrame);
+    window.addEventListener("wheel", handleWheel, { passive: false });
+
+    if (typeof ResizeObserver === "function" && els.stageViewport) {
+      const ro = new ResizeObserver(() => fitStageFrame());
+      ro.observe(els.stageViewport);
+    }
 
     els.stageViewport.addEventListener("pointermove", (e) => {
       const rect = els.stageFrame.getBoundingClientRect();
@@ -757,8 +881,12 @@
           state.dragMoved = true;
           markInteracted();
           toggleAutoSweep(false);
-          state.targetT = clamp(state.dragStartT + (dx - dy * 0.35) / Math.max(200, rect.width * 0.42), -1, 1);
-          scrollToNormalizedT(state.targetT);
+          const raw = clamp(
+            state.dragStartT + (dx - dy * 0.35) / Math.max(170, state.frameW * 0.44),
+            -1,
+            1
+          );
+          state.targetT = Math.abs(raw) < 0.055 ? 0 : raw;
         }
       }
     });
@@ -770,40 +898,50 @@
       state.dragStartX = e.clientX;
       state.dragStartY = e.clientY;
       state.dragStartT = state.targetT;
+      if (typeof els.stageViewport.setPointerCapture === "function") {
+        try { els.stageViewport.setPointerCapture(e.pointerId); } catch {}
+      }
     });
 
-    window.addEventListener("pointerup", () => {
+    const finishDrag = (e) => {
       if (state.isScrubbing) state.isScrubbing = false;
       if (!state.isDragging) return;
       state.isDragging = false;
+      if (e && typeof els.stageViewport.releasePointerCapture === "function") {
+        try { els.stageViewport.releasePointerCapture(e.pointerId); } catch {}
+      }
       if (!state.dragMoved) {
-        markInteracted();
-        toggleAutoSweep(false);
-        state.targetT = Math.abs(state.targetT) < 0.1 ? POP_DEFAULT_T : 0;
-        scrollToNormalizedT(state.targetT);
+        toggleLockState();
       } else if (Math.abs(state.targetT) < MAGNET_RADIUS) {
         state.targetT = 0;
-        scrollToNormalizedT(0);
       }
-    });
+    };
+
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
 
     els.tScrubber.addEventListener("pointerdown", () => { state.isScrubbing = true; });
     els.tScrubber.addEventListener("input", () => {
       markInteracted();
       toggleAutoSweep(false);
       const val = parseFloat(els.tScrubber.value);
-      state.targetT = Math.abs(val) < 0.045 ? 0 : val;
-      scrollToNormalizedT(state.targetT);
+      state.targetT = Math.abs(val) < 0.055 ? 0 : val;
     });
+
+    els.lockPill.addEventListener("click", toggleLockState);
+    if (els.btnStepBack) els.btnStepBack.addEventListener("click", () => stepTargetT(-0.08));
+    if (els.btnStepFwd) els.btnStepFwd.addEventListener("click", () => stepTargetT(0.08));
+    if (els.btnZeroAlign) {
+      els.btnZeroAlign.addEventListener("click", () => {
+        markInteracted();
+        toggleAutoSweep(false);
+        state.targetT = 0;
+      });
+    }
 
     els.btnSpotlightQuick.addEventListener("click", toggleSpotlight);
     els.btnAutoSweep.addEventListener("click", () => { markInteracted(); toggleAutoSweep(); });
-    els.btnSnapLock.addEventListener("click", () => {
-      markInteracted();
-      toggleAutoSweep(false);
-      state.targetT = Math.abs(state.targetT) < 0.08 ? POP_DEFAULT_T : 0;
-      scrollToNormalizedT(state.targetT);
-    });
+    els.btnSnapLock.addEventListener("click", toggleLockState);
     els.btnOriginalAB.addEventListener("click", () => {
       state.showOriginalAB = !state.showOriginalAB;
       els.btnOriginalAB.classList.toggle("active", state.showOriginalAB);
@@ -833,10 +971,17 @@
       const k = e.key.toLowerCase();
       if (e.code === "Space") {
         e.preventDefault();
+        toggleLockState();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepTargetT(e.shiftKey ? -0.015 : -0.06);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepTargetT(e.shiftKey ? 0.015 : 0.06);
+      } else if (e.key === "0") {
         markInteracted();
         toggleAutoSweep(false);
-        state.targetT = Math.abs(state.targetT) < 0.08 ? POP_DEFAULT_T : 0;
-        scrollToNormalizedT(state.targetT);
+        state.targetT = 0;
       } else if (k === "a") {
         state.showOriginalAB = !state.showOriginalAB;
         els.btnOriginalAB.classList.toggle("active", state.showOriginalAB);
@@ -942,9 +1087,10 @@
         els.packSelect.value = defaultId;
         await selectPack(defaultId, true);
       }
-      scrollToNormalizedT(POP_DEFAULT_T);
+      fitStageFrame();
       state.targetT = POP_DEFAULT_T;
       state.currentT = POP_DEFAULT_T;
+      applyTransforms();
     } catch (err) {
       els.captionText.textContent = `Failed to load packs: ${err.message}.`;
     }
